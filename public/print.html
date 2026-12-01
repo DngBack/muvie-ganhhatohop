@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>In mã QR · Gánh hát ô hợp</title>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;700;800&family=Charm:wght@700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/theme.css">
+<style>
+  body { background: #fff; }
+  .sheet { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+  .q { border: 2px dashed #8A7A6C; border-radius: 14px; padding: 12px; text-align: center; break-inside: avoid; background: #FFFAF0; }
+  .q .qr { display: grid; place-items: center; margin: 8px 0; }
+  .q .t { font-family: var(--font-but); font-size: 22px; color: var(--son); line-height: 1.1; }
+  .q .s { font-size: 12px; color: #5A4A3F; }
+  .q.ad { background: var(--bg); color: #fff; border: 0; }
+  .q.ad .t { color: #fff; }
+  .q.ad .s { color: #fff; opacity: .9; }
+  .q.ad .qr { background: #fff; border-radius: 10px; padding: 6px; }
+  h2 { margin: 26px 0 12px; font-family: var(--font-but); color: var(--son); font-size: 30px; }
+  @media print { .noprint { display: none; } .wrap { max-width: none; padding: 0; } h2 { break-before: page; } h2:first-of-type { break-before: auto; } }
+  @media (max-width: 600px) { .sheet { grid-template-columns: 1fr 1fr; } }
+</style>
+</head>
+<body>
+<div class="wrap wide">
+  <div class="noprint card stack" style="margin-bottom:14px">
+    <b>In mã QR dùng cho mọi buổi chơi</b>
+    <div class="small">Mã QR không chứa mã phòng nên in một lần dùng mãi: người chơi quét mã → nhập mã phòng → nhân vật được chọn sẵn. Mã thẻ quảng cáo dán lên 12 thẻ vuông; người chơi quét bằng camera (đã đăng nhập trên cùng trình duyệt) hoặc gõ mã in trên thẻ.</div>
+    <div class="small">Địa chỉ máy chủ trong mã QR: <input id="base" class="field" style="max-width:420px;display:inline-block"> <button class="btn sm" id="redo">Tạo lại</button></div>
+    <button class="btn" onclick="print()">In trang này</button>
+  </div>
+  <h2>Mã QR in trong kịch bản nhân vật</h2>
+  <div class="sheet" id="chars"></div>
+  <h2>Mã QR dán lên 12 thẻ quảng cáo</h2>
+  <div class="sheet" id="ads"></div>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script src="js/common.js"></script>
+<script>
+(async () => {
+  const C = await G.loadContent();
+  const base = document.getElementById("base");
+  base.value = location.origin;
+  function draw() {
+    const b = base.value.replace(/\/$/, "");
+    document.getElementById("chars").innerHTML = C.characters.map((c) => `<div class="q"><div class="t">${G.esc(C.roleMap[c.startRole].name)}</div>
+      <div class="s"><b>${G.esc(c.name)}</b></div><div class="qr" id="qc-${c.id}"></div><div class="s">Quét mã để vào trang cá nhân</div></div>`).join("");
+    document.getElementById("ads").innerHTML = C.ads.map((a) => `<div class="q ad" style="--bg:${a.color}"><div class="s">${G.esc(a.product)}</div><div class="t">${G.esc(a.brand)}</div>
+      <div class="qr" id="qa-${a.code}"></div><div style="font-weight:800;letter-spacing:2px">${a.code}</div></div>`).join("");
+    C.characters.forEach((c) => G.qr(document.getElementById("qc-" + c.id), `${b}/play?c=${c.id}`, 130));
+    C.ads.forEach((a) => G.qr(document.getElementById("qa-" + a.code), `${b}/play?ad=${a.code}`, 110));
+  }
+  document.getElementById("redo").onclick = draw;
+  draw();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,13 @@
+# Video (mp4, H.264 để chạy được trên iPhone)
+
+kichcam-1.mp4  ←  Kịch câm đoạn 1: 《Nỗi Phiền Của Charlotte》 Đoạn “Tội lỗi quá!” (造孽呀)
+kichcam-2.mp4  ←  Kịch câm đoạn 2: 《Từ Toàn Thế Giới Của Em Đi Qua》 Cảnh nổi tiếng đuổi theo Yến Tử
+kichcam-3.mp4  ←  Kịch câm đoạn 3: 《Nàng Tiên Cá》 “Chúng tôi được đào tạo chuyên nghiệp, nói chung không cười hahaha”
+kichcam-4.mp4  ←  Kịch câm đoạn 4: 《Nỗi Phiền Của Charlotte》 Đoạn “Mã Cái Gì Muội!”
+kichcam-5.mp4  ←  Kịch câm đoạn 5: 《Quyền Thép Xấu Hổ》 Đoạn “Mày lại đây!”
+kichcam-6.mp4  ←  Kịch câm đoạn 6: 《Vũ Lâm Ngoại Truyện》 Lão Bạch dùng Quỳ Hoa Điểm Huyệt thủ điểm huyệt Tiểu Quách
+huongdan-cay.mp4  ←  Video hướng dẫn vở 《Đánh cái cây kia trong khu rừng nhỏ》
+huongdan-danong.mp4  ←  Video hướng dẫn vở 《Thế mà cũng gọi là đàn ông》
+huongdan-meke.mp4  ←  Video hướng dẫn vở 《Mẹ kế ác độc》
+
+Đổi tên/đường dẫn khác: sửa trong content/game.json.

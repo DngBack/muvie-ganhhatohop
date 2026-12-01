@@ -1,0 +1,7 @@
+# Âm cảm xúc cho Trò chơi 4 (mp3, nên dài 1–3 phút, sẽ tự lặp)
+
+bi-thuong.mp3  ←  Bi thương (Vừa khóc nức nở vừa nói thoại)
+cuoi-lon.mp3  ←  Cười lớn (Vừa cười ha ha vừa nói thoại)
+cang-thang.mp3  ←  Căng thẳng (Giọng âm u, bí ẩn, kinh dị)
+
+Đổi tên/đường dẫn khác: sửa trong content/game.json.

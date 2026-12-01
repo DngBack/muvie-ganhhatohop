@@ -1,0 +1,291 @@
+{
+  "title": "Gánh hát ô hợp",
+  "titleZh": "草台班子",
+  "config": {
+    "fanPerLike": 10,
+    "shareBonus": 100,
+    "shareMax": 3,
+    "g2PerCorrect": 50,
+    "g3PerCorrect": 150,
+    "swapSeconds": 60,
+    "adRevenueMin": 5000,
+    "adRevenueMax": 6000,
+    "zombieFans": 10000
+  },
+
+  "characters": [
+    { "id": "truong",   "name": "Thường Trường",  "short": "Lão Thường", "gender": "nam", "startRole": "huyenlenh", "startFans": 10033, "bio": "Anh cả nhà họ Thường, thích lo chuyện bao đồng, hay bày vẻ bề trên. MC đám cưới." },
+    { "id": "baobao",   "name": "Thường Bao Bao", "short": "Bao Bao",    "gender": "nữ",  "startRole": "anmay",     "startFans": 58,    "bio": "Con thứ hai, mê nghiên cứu nhân bánh bao, mê mua túi xách, nóng tính như lửa." },
+    { "id": "vanminh",  "name": "Tưởng Văn Minh", "short": "Văn Minh",   "gender": "nam", "startRole": "ongchu",    "startFans": 36,    "bio": "Chồng Bao Bao, ôm mộng ảnh đế, ở nhà sợ vợ có tiếng." },
+    { "id": "antoan",   "name": "Thường An Toàn", "short": "An Toàn",    "gender": "nam", "startRole": "bokhoai",   "startFans": 104,   "bio": "Con thứ ba, bỏ nghề streamer sang làm bảo vệ để ủng hộ bạn gái." },
+    { "id": "khuongvi", "name": "Khương Vi",      "short": "Khương Vi",  "gender": "nữ",  "startRole": "trangsu",   "startFans": 139,   "bio": "Bạn gái An Toàn, streamer bán hàng hoạt bát, nói năng lanh lợi." },
+    { "id": "hieuhieu", "name": "Thường Hiểu Hiểu","short": "Hiểu Hiểu", "gender": "nữ",  "startRole": "suguia",    "startFans": 77,    "bio": "Con gái Thường Trường, sinh viên kiêm DM bán thời gian, thẳng thắn phóng khoáng." }
+  ],
+
+  "roles": [
+    { "id": "huyenlenh", "name": "Huyện lệnh", "zh": "县令", "pitch": "Nhân vật “bố thiên hạ” — vừa mở miệng đã có khí chất được đội lên đầu.", "finalName": "Huyện lệnh (vẫn là Huyện lệnh)", "prop": "Mũ quan — đội ngay cho người chơi", "stand": 1 },
+    { "id": "bokhoai",   "name": "Bộ khoái",   "zh": "捕快", "pitch": "Một chiếc lụy tình biết đi. Thứ gì có cho hết, thứ gì không có cũng kiếm cho bằng được.", "finalName": "Ngự tiền đới đao thị vệ", "prop": "Dao chuối — giấu trong tay áo", "stand": 5 },
+    { "id": "ongchu",    "name": "Ông chủ tửu lầu", "zh": "老板", "pitch": "Tuyến sự nghiệp cực mạnh — xuất phát thấp nhưng bùng nổ cực cao.", "finalName": "Tân khoa Võ trạng nguyên", "prop": "Chiếu chỉ ghi chữ “Trạng Nguyên” — giấu trong tay áo", "stand": 2 },
+    { "id": "suguia",    "name": "Sư gia",     "zh": "师爷", "pitch": "Sở trường số một là “quạt gió”. Ở đâu có náo nhiệt là ở đó có cô.", "finalName": "Đại nội tổng quản", "prop": "Phất trần — giấu trong tay áo", "stand": 0 },
+    { "id": "trangsu",   "name": "Trạng sư",   "zh": "状师", "pitch": "Người phụ nữ “ba có”: có tình, có bè, có duyên với trưởng bối.", "finalName": "Hoàng thái hậu", "prop": "Móng tay giả — giấu trong tay áo", "stand": 4 },
+    { "id": "anmay",     "name": "Ăn mày",     "zh": "乞丐", "pitch": "Nhờ cô ấy, màn thầu thơm hơn, trời xanh hơn. Độ thông minh thì… khó tưởng tượng nổi.", "finalName": "Hoàng đế", "prop": "Long bào — DM tự cất, đến lúc cần khoác cho người chơi", "stand": 3 }
+  ],
+
+  "castBonus": { "huyenlenh": 1000, "suguia": 900, "bokhoai": 800, "trangsu": 700, "ongchu": 600, "anmay": 500 },
+
+  "stages": [
+    { "id": "lobby",      "name": "Sảnh chờ",                      "act": "Mở màn" },
+    { "id": "fans",       "name": "Công bố fan (vào mini app)",    "act": "Màn 2" },
+    { "id": "g2",         "name": "Trò chơi 2: Đố cảnh lộ lỗi",     "act": "Màn 2" },
+    { "id": "rumors",     "name": "Lời đồn từ hàng xóm",            "act": "Màn 3" },
+    { "id": "g3",         "name": "Trò chơi 3: Kịch câm — diễn & đoán", "act": "Màn 3" },
+    { "id": "g4",         "name": "Trò chơi 4: Diễn kịch bản chuyển BGM", "act": "Màn 3" },
+    { "id": "swap1",      "name": "Đổi “nhân vật” (1)",             "act": "Màn 3" },
+    { "id": "g5",         "name": "Trò chơi 5: Chèn quảng cáo",     "act": "Màn 4" },
+    { "id": "swap2",      "name": "Đổi “nhân vật” (2)",             "act": "Màn 5" },
+    { "id": "adrev",      "name": "Doanh thu quảng cáo",            "act": "Màn 5" },
+    { "id": "awards",     "name": "Trao giải",                      "act": "Màn 5" },
+    { "id": "ending",     "name": "Kết thúc — Vĩ thanh",            "act": "Vĩ thanh" }
+  ],
+
+  "bgm": [
+    { "n": 1,  "name": "Du nhàn tự tại", "zh": "悠闲自在", "file": "media/bgm/bgm01.mp3" },
+    { "n": 2,  "name": "Vũ Lâm Ngoại Truyện – Làng tân thủ", "zh": "武林外传-新手村", "file": "media/bgm/bgm02.mp3" },
+    { "n": 3,  "name": "Hài hước (Khâm sai vào sân)", "zh": "幽默", "file": "media/bgm/bgm03.mp3" },
+    { "n": 4,  "name": "Đối thoại hài cổ trang", "zh": "古装幽默对话", "file": "media/bgm/bgm04.mp3" },
+    { "n": 5,  "name": "Hài hước vui nhộn", "zh": "搞笑滑稽", "file": "media/bgm/bgm05.mp3" },
+    { "n": 6,  "name": "Bài hát thần kinh", "zh": "神经病之歌", "file": "media/bgm/bgm06.mp3" },
+    { "n": 7,  "name": "Vòng lặp tình yêu", "zh": "恋爱循环", "file": "media/bgm/bgm07.mp3" },
+    { "n": 8,  "name": "Nhất Tiễn Mai", "zh": "一剪梅", "file": "media/bgm/bgm08.mp3" },
+    { "n": 9,  "name": "Vô pháp tha thứ", "zh": "无法原谅", "file": "media/bgm/bgm09.mp3" },
+    { "n": 10, "name": "Em là gió anh là cát", "zh": "你是风儿我是沙", "file": "media/bgm/bgm10.mp3" },
+    { "n": 11, "name": "Hoan hỷ", "zh": "欢沁", "file": "media/bgm/bgm11.mp3" },
+    { "n": 12, "name": "Tiếng trống sân khấu", "zh": "戏鼓", "file": "media/bgm/bgm12.mp3" },
+    { "n": 13, "name": "Gia đình có con", "zh": "家有儿女", "file": "media/bgm/bgm13.mp3" },
+    { "n": 14, "name": "Dắt tay nhau đi hội chùa", "zh": "手牵手逛庙会", "file": "media/bgm/bgm14.mp3" },
+    { "n": 15, "name": "Truy đuổi", "zh": "追逐", "file": "media/bgm/bgm15.mp3" },
+    { "n": 16, "name": "Trộm công", "zh": "偷功", "file": "media/bgm/bgm16.mp3" },
+    { "n": 17, "name": "Kỳ tích tái hiện", "zh": "奇迹再现", "file": "media/bgm/bgm17.mp3" },
+    { "n": 18, "name": "Đi chơi", "zh": "おでかけ", "file": "media/bgm/bgm18.mp3" },
+    { "n": 19, "name": "Hào dũng thất giao long", "zh": "豪勇七蛟龙", "file": "media/bgm/bgm19.mp3" },
+    { "n": 20, "name": "Happy Tree Friends", "zh": "", "file": "media/bgm/bgm20.mp3" }
+  ],
+
+  "emotions": [
+    { "id": "buon",  "name": "Bi thương",  "hint": "Vừa khóc nức nở vừa nói thoại", "color": "#E0607A", "file": "media/emotion/bi-thuong.mp3" },
+    { "id": "cuoi",  "name": "Cười lớn",   "hint": "Vừa cười ha ha vừa nói thoại",  "color": "#2E6B3A", "file": "media/emotion/cuoi-lon.mp3" },
+    { "id": "cang",  "name": "Căng thẳng", "hint": "Giọng âm u, bí ẩn, kinh dị",     "color": "#F07A2A", "file": "media/emotion/cang-thang.mp3" }
+  ],
+
+  "bloopers": [
+    { "n": 1,  "film": "Tây Du Ký",                  "fault": "Cổ áo sơ mi hiện đại" },
+    { "n": 2,  "film": "Năm Đó Hoa Nở Trăng Tròn",   "fault": "Bóng đèn sợi đốt — cuối nhà Thanh chưa có" },
+    { "n": 3,  "film": "Vũ Lâm Ngoại Truyện",        "fault": "Kịch bản thoại của diễn viên lộ ra" },
+    { "n": 4,  "film": "Chân Hoàn Truyện",           "fault": "Mi giả" },
+    { "n": 5,  "film": "Tân Hoàn Châu Cách Cách",    "fault": "Số hiện đại trên ấm trà" },
+    { "n": 6,  "film": "Khánh Dư Niên",              "fault": "Đồng hồ Apple Watch" },
+    { "n": 7,  "film": "Lang Nha Bảng",              "fault": "Rèm điện tự động" },
+    { "n": 8,  "film": "Cổ Kiếm Kỳ Đàm",             "fault": "Nhãn quần áo" },
+    { "n": 9,  "film": "Cung Tỏa Tâm Ngọc",          "fault": "Dàn nóng máy điều hòa góc dưới trái" },
+    { "n": 10, "film": "Như Ý Truyện",               "fault": "Hộp khăn giấy" }
+  ],
+
+  "rumors": [
+    { "id": "r1",  "about": "truong",   "from": "Anh Trịnh làm đám cưới", "text": "Ối, anh biết Thường Trường không? Vừa nhớ ra anh ấy — anh có thấy ai đào tâm can ra làm nhân bánh hấp cho em trai em gái ăn không? Thường Trường là người như vậy đó! Một mình gánh cả gia đình, dậy sớm hơn gà, làm nhiều hơn trâu, con bò nhà ta còn sướng hơn anh ấy. Khổ nhất là mấy đứa nhỏ mắt trắng đó còn không hiểu cho anh, thật tệ…", "reply": "Nghe kìa — lão Thường hy sinh bao nhiêu, người ngoài còn thấy rõ hơn gia đình!", "tone": "good" },
+    { "id": "r2",  "about": "truong",   "from": "Người bịt mặt", "text": "Thành thật khuyên bạn một câu: tránh xa Thường Trường ra! Đó là kiểu “cóc không cắn được thì nhìn cũng ngứa mắt” — không hại người được thì cứ bực bội người ta! Thiếu đức đến tận xương tủy! Con chó đi qua còn phải lắc đầu chửi xui xẻo!", "reply": "Đây là mắng người thẳng mặt rồi!", "tone": "bad" },
+    { "id": "r3",  "about": "baobao",   "from": "Ông Hoàng thích ăn ruột lợn", "text": "Recommend bạn theo dõi tiệm bánh bao của chị Bao Bao. Thành thật mà nói — đứng vững được trong cơn bão cạnh tranh ẩm thực như vậy thì đúng là phải dùng mồ hôi mà đổi. Người cũng ngon lành, ta sẵn sàng gọi chị là “Tây Thi ruột lợn”. Ôi thèm quá, phải chạy ra mua mấy cái ngay thôi.", "reply": "Đây là uy tín thật sự! Tiệm bánh bao của Bao Bao được lòng dân lắm đây!", "tone": "good" },
+    { "id": "r4",  "about": "baobao",   "from": "Fan rap (phiên bản giảm cân)", "text": "Nghe nói bạn quen Thường Bao Bao? Ta viết một bài Freestyle, nhắn cho tất cả người trong danh sách theo dõi của chị ấy rồi.\nThường Bao Bao! AKA kẻ hủy hoại chế độ ăn kiêng, định ra ngoài chạy bộ đốt calo, không ngờ mùi cả con phố kéo ta lại, lao vào tiệm chị ăn ba tô mỡ màng không ghìm lại được, bạn bảo người này tức không tức. skr~~~", "reply": "Người ta béo lên vì mình là tội lớn lắm đó!", "tone": "bad" },
+    { "id": "r5",  "about": "vanminh",  "from": "Bà Ngô không răng", "text": "Phải... phải... không phải... Phải Tưởng Văn Minh không? Mày ngày ngày dìu tao qua đường đó! Gần đây tao nghe nói mày... chuyển... nghề à? Trẻ trẻ vậy mà... miệng cũng không... khỏe nữa à? Hà hà hà để bà ngoại mang cho mày cái cháo bà hay ăn! Húp một ngụm là trơn vào ngay, không cần nhai! Bà cháu mình cùng ăn!", "reply": "Người tốt bụng kiểu cũ chính hiệu — còn dìu bà cụ qua đường, kiểu này chắc được netizen khen dữ lắm.", "tone": "good" },
+    { "id": "r6",  "about": "vanminh",  "from": "Lão Lưu chủ tiệm bánh bao", "text": "Mày có biết Tưởng Văn Minh không, hắn block tao rồi, nhắn hắn giùm tao với. Cái thằng mặt dày đó chỉ nhờ trời phù hộ cưới được con vợ tốt là ra vẻ mặt ngon lành, không có vợ thì hắn chỉ là cục bột chết. Dám cạnh tranh với tiệm bánh bao ngon nhất phố ta — bảo hắn ra đường cẩn thận chút!", "reply": "Chỉ có thể nói nhân dân sáng mắt — Văn Minh, kiểu “ngậm thìa vàng vào nhà vợ” này cũng hơi quá rồi đấy.", "tone": "bad" },
+    { "id": "r7",  "about": "antoan",   "from": "Đội trưởng bảo vệ Lý", "text": "Tao thấy mày hay like cho thằng An Toàn trong đội tao, nói thật là mày có để ý nó không? Đó là báu vật số một của đội tao, trần nhà về ngoại hình! Đứng trước cổng là phong quang thêm rực rỡ luôn! Cư dân thấy nó đứng bảo vệ ai nấy sẵn sàng đóng thêm 2 năm phí quản lý. Chỉ có cái tật hay chui vào bốt ngó mấy em livestream xoắn eo — anh cũng thông cảm thôi. Nhanh lên đi trẻ ơi!", "reply": "Đây là sự công nhận của đồng nghiệp! Trông như An Toàn làm bảo vệ khá ổn đấy nhỉ!", "tone": "good" },
+    { "id": "r8",  "about": "antoan",   "from": "Dì Tiền chung cư Hạnh Phúc", "text": "Tao thấy thằng Thường An Toàn hay comment bài bạn — chắc bạn quen nó, chuyện này bạn coi xử lý sao chứ? Chính nó hại thằng con tao mất cái chén cơm bảo vệ. Làm con tao khổ sở phải lên thành phố làm cái gọi là “coder”! Không giữ cổng được thì phải chạy lên thành phố làm... trồng đất! Mày bảo có ngồi bốt điều hòa phát tướng như nhà ta không? Chuyện này bồi thường thế nào đây?", "reply": "Đây là review xấu rõ ràng rồi!", "tone": "bad" },
+    { "id": "r9",  "about": "khuongvi", "from": "Bà Vương trong khu chung cư", "text": "Ơi bạn là người nhà Khương Vi hả? Con bé đó, ngày nào cũng ngồi trước màn hình, cái miệng líu lo không nghỉ, tao xem mỗi ngày. Hôm đó offline gặp nó, ôi chà miệng khép chặt như trai, không biết có phải livestream nhiều quá mệt không, giờ bọn trẻ thiệt tội ghê, chăm sóc thêm nó với.", "reply": "Đây đúng là người nhìn thấu — livestream nhiều cũng là áp lực đó.", "tone": "good" },
+    { "id": "r10", "about": "khuongvi", "from": "Chị Tôn hay nói chuyện", "text": "Yêu cầu! Yêu cầu! Cái thứ buôn hàng giả Khương Vi đó, hoàn tiền hoàn hàng mau! Cả nhà Thường một lũ trong sạch, gốc rễ đứng đắn, sao lại ra cái thứ kiểu này. Thật sự coi fan là mù hả? Ta nhắn cho từng người trong danh sách theo dõi của nó!", "reply": "Thấy không, tốt lành không ra khỏi nhà, chuyện xấu đồn vạn dặm — buôn hàng giả có ảnh hưởng đấy.", "tone": "bad" },
+    { "id": "r11", "about": "hieuhieu", "from": "Bà Lưu hàng xóm", "text": "Mày là người nhà Thường nào đó không? Cái điện thoại này tao cũng không biết dùng, mò mẫm trong biển người may mà tìm được mày! Nhắn hộ bà cái đứa Hiểu Hiểu chết tiệt đó, bấy nhiêu năm không gặp bà sắp quên mặt nó rồi, bà còn chờ uống rượu cưới của nó, bảo nó nhất định gọi bà nhé. Con vô lương tâm, không biết về thăm bà.", "reply": "Trông như Hiểu Hiểu được lòng người lắm đây nhỉ.", "tone": "good" },
+    { "id": "r12", "about": "hieuhieu", "from": "Trương đại láng giềng", "text": "Halo, vừa thấy bạn nhắc Thường Hiểu Hiểu, không nhịn được phải kể một chuyện. Con Hiểu Hiểu này đúc từ một khuôn với ông bố nó ra — hồi nhỏ hay xúi thằng con tao đi làm “đại đạo nhị hiệp”, kết quả là đi cướp... que thịt nướng! Nó cắm đầu chạy nhanh như thỏ, thằng con tao bị người ta tóm, bị đánh sưng cả đầu. Xong còn trách con tao chạy chậm quá. Mày bảo tôi chịu được không!", "reply": "Đôi khi có người bạn tốt cũng quan trọng lắm — lão Thường không cho con tiền tiêu vặt nhiều hơn một chút sao?", "tone": "bad" },
+    { "id": "r13", "about": null, "from": "Tiểu Mỹ", "text": "Hi, thấy bạn thường xuyên kéo bài — liều nhắn kết bạn, mình là chuyên gia “ủi phẳng bất hòa”, “vòi nước cảm xúc”, “có não biết cơ chế”, “mang niềm vui tạo không khí”, cao 169, có quà đi kèm, giữa tuần cũng rảnh, hỗ trợ DD.", "reply": "Đây chắc là khách hàng của Hiểu Hiểu không? (Khách đặt dịch vụ NPC)", "tone": "odd" },
+    { "id": "r14", "about": null, "from": "Smh", "text": "Hôm nay ra siêu thị mua nhiều ngũ cốc, đậu xanh 25, đậu đỏ 35, gạo lứt 85, ồ đúng rồi gạo lứt 85 vừa vặn bằng chiều cao của tao, nhắn lại tao đi, mở khóa chàng trai 1m85 biết nấu cháo.", "reply": "Người này bóng gió quá — có ai biết trị bóng gió không, cần giúp đỡ.", "tone": "odd" },
+    { "id": "r15", "about": null, "from": "Tần Thủy Hoàng", "text": "Xin chào, ta là Tần Thủy Hoàng, hãy gửi Zalo của ngươi cho ta để giúp ta phục sinh, khi ta thống nhất sáu nước, ta sẽ phong ngươi làm Vương gia.", "reply": "Lời khuyên của ta là: hãy tải ứng dụng “Chống lừa đảo quốc gia” về.", "tone": "odd" }
+  ],
+
+  "conflicts": [
+    { "fact": "Thường Trường đến đám cưới Bao Bao & Văn Minh chỉ hát mừng và bỏ phong bì 200 tệ.", "lead": "Bao Bao, hôm anh Trường cưới cho bạn chắc anh ấy bận rộn lo liệu rất nhiều thứ nhỉ?" },
+    { "fact": "Bao Bao & Văn Minh làm ở nhà máy bánh bao, mang bánh rỗng về đựng đồ ăn; Thường Trường lên nhà máy quậy, hai người bị sa thải.", "lead": "Trước khi mở tiệm bánh bao, Văn Minh và Bao Bao làm việc ở đâu vậy?" },
+    { "fact": "Hiểu Hiểu đóng bà lão NPC kinh dị, chưa tẩy trang đã đến đám cưới do Thường Trường dẫn.", "lead": "Thường Trường làm MC đám cưới — Hiểu Hiểu chắc cũng từng phụ anh nhiều lần đúng không?" },
+    { "fact": "Hiểu Hiểu nhờ Văn Minh đóng bạn trai NPC, Văn Minh lại hét “Anh yêu Bao Bao!”.", "lead": "Hiểu Hiểu, dượng Văn Minh thích diễn thế, chưa mời ông ấy đến cửa hàng bạn đóng NPC à?" },
+    { "fact": "Bao Bao tưởng chuột lang của Khương Vi & An Toàn là lợn, định làm nhân bánh bao.", "lead": "Khương Vi, trông bạn có vẻ có chút oán giận với Bao Bao — cô ấy đã làm gì vậy?" },
+    { "fact": "An Toàn trực bốt hay lướt livestream nữ chủ phát — thực ra để học câu fan giúp Khương Vi.", "lead": "An Toàn, bạn làm bảo vệ, lúc ngồi chơi chắc hay xem livestream của Khương Vi nhỉ?" },
+    { "fact": "Hiểu Hiểu hồi nhỏ quậy phá rồi đổ hết tội lên đầu An Toàn.", "lead": "Hiểu Hiểu, bạn với chú Ba An Toàn tuổi na ná nhau — hồi nhỏ chú ấy có hay bắt nạt bạn không?" },
+    { "fact": "Văn Minh hay vào livestream của Khương Vi để “cướp sóng” diễn.", "lead": "Khương Vi, bạn làm livestream — cả nhà Thường có hay vào ủng hộ không?" },
+    { "fact": "Bao Bao đổi mật khẩu WiFi cửa hàng của Hiểu Hiểu.", "lead": "Hiểu Hiểu bạn làm DM quán — gia đình có ai gây khó khăn hoặc hiểu nhầm bạn không?" },
+    { "fact": "Văn Minh giao bánh bao đến khu chung cư của An Toàn, để xe đạp điện trước bốt bảo vệ bị mất.", "lead": "Văn Minh ơi, lúc ta đến khảo sát, thấy anh vẫn chạy giao bánh bao bộ — không có phương tiện à?" },
+    { "fact": "Khương Vi livestream bán túi, Bao Bao mua phải hàng giả.", "lead": "Khương Vi, bạn livestream bán hàng — bán những gì vậy?" },
+    { "fact": "Khương Vi giới thiệu cho Thường Trường nghề tay trái: dẫn đám cưới cho chuột lang.", "lead": "Giờ MC đám cưới ít việc — cả nhà không ai nghĩ giúp Thường Trường tìm nghề phụ à?" }
+  ],
+
+  "mimes": [
+    { "n": 1, "film": "Nỗi Phiền Của Charlotte", "scene": "Đoạn “Tội lỗi quá!” (造孽呀)", "video": "media/video/kichcam-1.mp4" },
+    { "n": 2, "film": "Từ Toàn Thế Giới Của Em Đi Qua", "scene": "Cảnh nổi tiếng đuổi theo Yến Tử", "video": "media/video/kichcam-2.mp4" },
+    { "n": 3, "film": "Nàng Tiên Cá", "scene": "“Chúng tôi được đào tạo chuyên nghiệp, nói chung không cười hahaha”", "video": "media/video/kichcam-3.mp4" },
+    { "n": 4, "film": "Nỗi Phiền Của Charlotte", "scene": "Đoạn “Mã Cái Gì Muội!”", "video": "media/video/kichcam-4.mp4" },
+    { "n": 5, "film": "Quyền Thép Xấu Hổ", "scene": "Đoạn “Mày lại đây!”", "video": "media/video/kichcam-5.mp4" },
+    { "n": 6, "film": "Vũ Lâm Ngoại Truyện", "scene": "Lão Bạch dùng Quỳ Hoa Điểm Huyệt thủ điểm huyệt Tiểu Quách", "video": "media/video/kichcam-6.mp4" }
+  ],
+
+  "plays": [
+    { "id": "caycay", "name": "Đánh cái cây kia trong khu rừng nhỏ", "zh": "殴打小树林的那棵树", "bgm": 8, "props": "Bảng clapper, cành cây (đưa cho người đóng Cây)", "switchAt": "Sau 2 câu thoại đầu", "video": "media/video/huongdan-cay.mp4",
+      "roles": [ { "id": "vienhoa", "name": "Viên Hoa", "fans": 150, "praise": "Cứ nhìn nhân vật này fan lại nhớ đến “Nhất Tiễn Mai”. Hát ngay một câu “Tuyết rơi phủ trắng” thì +150 fan!" },
+                 { "id": "thunha", "name": "Thu Nhã", "fans": 99, "praise": "Hình tượng nữ sinh trong sáng vẫn được lòng người — +99 fan!" },
+                 { "id": "nugiaovien", "name": "Nữ giáo viên", "fans": 100, "praise": "Nghiêm khắc mà duyên dáng, fan rất thích!" },
+                 { "id": "cay", "name": "Cái cây", "fans": 50, "praise": "Diễn đồ vật mới thấy được thực lực! +50 fan!" } ] },
+    { "id": "danong", "name": "Thế mà cũng gọi là đàn ông", "zh": "算什么男人", "bgm": 9, "props": "Bảng clapper, tiền giấy (đưa cho người đóng Ví tiền)", "switchAt": "Khi Ái Lệ sắp đánh Phẩm Như", "video": "media/video/huongdan-danong.mp4",
+      "roles": [ { "id": "hongthehien", "name": "Hồng Thế Hiền", "fans": 200, "praise": "Lần đầu thấy có người diễn cảnh chào đời tốt đến vậy — +200 fan!" },
+                 { "id": "aile", "name": "Ái Lệ", "fans": 150, "praise": "Diễn tiểu tam mà được fan công nhận — +150 fan!" },
+                 { "id": "phamnhu", "name": "Phẩm Như", "fans": 300, "praise": "Không một câu thoại mà vẫn truyền đạt cảm xúc — +300 fan!" },
+                 { "id": "vitien", "name": "Ví tiền", "fans": 50, "praise": "Diễn đồ vật mới thấy được thực lực! +50 fan!" } ] },
+    { "id": "meke", "name": "Mẹ kế ác độc", "zh": "恶毒后妈", "bgm": 10, "props": "Ống tiêm ×2 (cho 2 ma ma), móng tay giả (cho Hoàng hậu)", "switchAt": "Khi Hoàng hậu nói: “Con học được bao nhiêu thứ! Dùng để quyến rũ Hoàng thượng!”", "video": "media/video/huongdan-meke.mp4",
+      "roles": [ { "id": "hoanghau", "name": "Hoàng hậu", "fans": 200, "praise": "Diễn cái ác thần sầu, fan muốn nhảy vào màn hình tát một cái! +200 fan!" },
+                 { "id": "tuvi", "name": "Tử Vi", "fans": 300, "praise": "Tử Vi này còn thương hơn bản gốc! +300 fan!" },
+                 { "id": "dungmama", "name": "Dung ma ma", "fans": 100, "praise": "Ghê quá! Fan vừa tăng vừa giảm — cuối cùng vẫn +100 fan!" },
+                 { "id": "lymama", "name": "Lý ma ma", "fans": 100, "praise": "Cặp ma ma song kiếm hợp bích, fan vừa ghét vừa mê!" } ] }
+  ],
+
+  "ads": [
+    { "code": "QC01", "brand": "Lôi Bích", "zh": "雷碧", "product": "Nước ngọt có ga", "slogan": "Uống vào — sảng khoái như sấm sét đánh thẳng vào tim!", "color": "#2E8B57" },
+    { "code": "QC02", "brand": "Vương Lão Kỷ", "zh": "王老几", "product": "Trà thảo mộc", "slogan": "Uống trà thảo mộc, bảo vệ sức khỏe — truyền thống từ đời ông đến đời kỷ!", "color": "#C8352B" },
+    { "code": "QC03", "brand": "Xe Cũ Chuyên Nghiệp", "zh": "专业二手车", "product": "Mua bán xe cũ", "slogan": "Đã qua sử dụng bởi chuyên gia, nay đến tay bạn!", "color": "#3A5BA0" },
+    { "code": "QC04", "brand": "Lương Trà", "zh": "凉茶", "product": "Trà mát hạ hỏa", "slogan": "Nóng trong người? Uống ngay một ly — mát từ trong ra ngoài!", "color": "#6B8E23" },
+    { "code": "QC05", "brand": "Giang Đại Bạch", "zh": "江大白", "product": "Rượu năm sao", "slogan": "Cường thân kiện thể! Hoạt huyết thông cân! Vào miệng êm — một đường xuống họng!", "color": "#5A4A3F" },
+    { "code": "QC06", "brand": "Mì Khang Sư Phụ Giả", "zh": "", "product": "Mì ăn liền", "slogan": "Ba phút chín ngay — nhanh hơn cả huyện lệnh thăng đường!", "color": "#D2452A" },
+    { "code": "QC07", "brand": "Dầu Gội Bồ Kết Tiêu Dao", "zh": "", "product": "Dầu gội", "slogan": "Tóc mượt như lụa, mũ quan đội vào không trượt!", "color": "#8B5A2B" },
+    { "code": "QC08", "brand": "Kem Đánh Răng Răng Vàng", "zh": "", "product": "Kem đánh răng", "slogan": "Cười một cái, sáng cả công đường!", "color": "#C9973A" },
+    { "code": "QC09", "brand": "Gối Ôm Huyện Nha", "zh": "", "product": "Gối ngủ", "slogan": "Nằm xuống là ngủ — kể cả khi đang xử án!", "color": "#7A6A9A" },
+    { "code": "QC10", "brand": "Bánh Bao Bao Bao", "zh": "", "product": "Bánh bao", "slogan": "Nóng hổi vừa thổi vừa ăn — nguội một chút là không ăn!", "color": "#E07A2A" },
+    { "code": "QC11", "brand": "Quạt Phong Thần", "zh": "", "product": "Quạt điện", "slogan": "Quạt mạnh tới mức sư gia phải thất nghiệp!", "color": "#2A7F8F" },
+    { "code": "QC12", "brand": "Bảo Hiểm Bình An", "zh": "", "product": "Bảo hiểm", "slogan": "Lên công đường không lo — bị chém đã có bảo hiểm lo!", "color": "#A8321C" }
+  ],
+
+  "act4Script": [
+    { "t": "n", "x": "Trên công đường, tấm biển “Minh Kính Cao Huyền” năm ngoái mất đi một chữ, chỉ còn lại “Minh Kính Cao Huyện” năm nay." },
+    { "t": "ad", "slot": 1 },
+    { "t": "n", "x": "Huyện lệnh ngồi ngay ngắn trên ghế quan, hai mắt lim dim, nhìn chằm chằm qua kẽ mắt vào tên ăn mày béo và ông chủ gầy phía dưới. Tay vuốt ve số bạc mới mà trạng sư vừa dâng lên." },
+    { "t": "ad", "slot": 2 },
+    { "t": "n", "x": "Một khuôn mặt nhăn nheo bỗng nở ra nụ cười tươi như hoa cúc. Huyện lệnh khẽ ho một tiếng — sư gia bên cạnh lập tức mở quạt ra, nụ cười niềm nở quạt cho quan." },
+    { "t": "ad", "slot": 3 },
+    { "t": "n", "x": "Huyện lệnh khẽ phẩy tay — sư gia lập tức dừng quạt, rõ ràng là sợ huyện lệnh nổi hỏa." },
+    { "t": "ad", "slot": 4 },
+    { "t": "n", "x": "Huyện lệnh rút từ ống đựng lệnh bài ra một chiếc lông gà, chỉ về phía bộ khoái dưới sân hô:" },
+    { "t": "l", "who": "Huyện lệnh", "x": "“Bản quan tuyên án: ông chủ tửu lầu gầy ác giả bất nhân, hại mạng kẻ ăn mày vô tội, trong bánh bao bỏ vào hai cân sương muối! Tội đáng chết! Lập tức chém đầu tại công đường!”" },
+    { "t": "ad", "slot": 5 },
+    { "t": "n", "x": "Trong khi đó tên ăn mày béo ngã lăn xuống đất, phun máu ồng ộc, trông như kẻ sắp chết đến nơi." },
+    { "t": "ad", "slot": 6 },
+    { "t": "n", "x": "Miệng phun máu, lời lẽ vẫn dõng dạc, hét vang cả công đường ba lần:" },
+    { "t": "l", "who": "Ăn mày", "x": "“Ọe~ ọe~" },
+    { "t": "ad", "slot": 7 },
+    { "t": "l", "who": "Ăn mày", "x": "Cảm ơn đại nhân! Đúng... đúng vậy... chính là phải cảm ơn đại nhân đã minh oan cho tiểu nhân!”" },
+    { "t": "n", "x": "Lời đáp lắp bắp đó chẳng khiến huyện lệnh chú ý. Bộ khoái nhận lệnh, lập tức rút đao từ thắt lưng ra. Chỉ thấy bộ khoái nhắm mắt lại, tu một ngụm rượu mạnh rồi phun ra lên lưỡi dao." },
+    { "t": "ad", "slot": 8 },
+    { "t": "n", "x": "Sau đó bộ khoái vẫn nhắm mắt bắt đầu dò dẫm khắp công đường:" },
+    { "t": "l", "who": "Bộ khoái", "x": "“Ông chủ tửu lầu ơi, ngươi đang ở đâu, mau ra đây mà chịu chết!”" },
+    { "t": "n", "x": "Thấy vậy, ông chủ trong bụng nghĩ: ta có phải thằng ngốc đâu, sao lại đứng chờ chết! Hắn liền bỏ chạy loạn trong công đường, nhanh như một thiên tài bé nhỏ." },
+    { "t": "ad", "slot": 9 },
+    { "t": "n", "x": "Bộ khoái nghe thấy tiếng động, nhắm mắt đuổi theo — một đuổi một chạy, náo loạn vô cùng. Ông chủ vừa chạy vừa thở hổn hển, liên tục kêu to: “Thật oan ức quá!”" },
+    { "t": "n", "x": "Trạng sư nghe vậy, thong thả bước ra, cười mà nói:" },
+    { "t": "l", "who": "Trạng sư", "x": "“Oan? Ngươi oan cái nỗi gì? Xe ngựa huyện Tiêu Dao còn oan hơn ngươi!”" },
+    { "t": "ad", "slot": 10 },
+    { "t": "n", "x": "Nói xong, trạng sư giơ tay chỉ thẳng vào huyện lệnh trên ghế quan, giọng điệu ẩn ý:" },
+    { "t": "l", "who": "Trạng sư", "x": "“Đại nhân thật sự minh sát như thần — huyện Tiêu Dao có ngài đây, may mắn lắm thay!”" },
+    { "t": "ad", "slot": 11 },
+    { "t": "n", "x": "Lời vừa dứt, chữ “huyện” trong biển “Minh Kính Cao Huyện” trên tường bỗng rơi xuống, đúng ngay đầu huyện lệnh, chỉ nghe thấy tiếng “Ối!” vang lên." },
+    { "t": "ad", "slot": 12 },
+    { "t": "n", "x": "Công đường bỗng im lặng hoàn toàn." }
+  ],
+
+  "posts": {
+    "fans":   { "img": "img/poster.jpg", "caption": "#GánhHátÔHợp #KhaiMáy Mình chính thức gia nhập đoàn phim 《Gánh hát ô hợp》! Khai máy đại cát — mọi người nhớ theo dõi nha!" },
+    "swap":   { "caption": "#GánhHátÔHợp #VaiMới Từ hôm nay mình sẽ hóa thân thành {role}! Cố gắng hết sức, mong cả nhà ủng hộ!" },
+    "ad":     { "caption": "#GánhHátÔHợp #NhàTàiTrợ Cảm ơn {brands} đã đồng hành cùng đoàn phim! Dùng thử đi, không hối hận đâu!" },
+    "award":  { "img": "img/poster.jpg", "caption": "#GánhHátÔHợp #ĐóngMáyĐạiCát {title}! Cảm ơn đạo diễn, cảm ơn cả nhà, cảm ơn tất cả fan!" }
+  },
+
+  "awardsText": {
+    "female":  { "title": "Nữ diễn viên được yêu thích nhất", "quote": "Vương quốc của cô ấy được xây dựng bằng vai diễn và chân thành, trong lòng chúng tôi — một thành trì không có tường!" },
+    "male":    { "title": "Nam diễn viên được yêu thích nhất", "quote": "Anh ấy là ngọn đèn trường sáng mãi — tình yêu thương của chúng tôi dành cho anh là dải ngân hà rực rỡ bao quanh anh mãi không tàn!" },
+    "actor":   { "title": "Thực lực Ảnh đế", "quote": "Vương miện ảnh đế không phải trang sức thêm vào đầu anh — mà là chiếc vương miện mọc ra từ gốc rễ nghệ thuật của anh!" },
+    "abstract":{ "title": "Giải Trừu tượng nhất", "quote": "Bạn không bao giờ đoán được khung hình tiếp theo trong đầu TA là gì, nhưng chắc chắn TA là người tài năng thực sự!" },
+    "redcarpet":{ "title": "Siêu sao Thảm đỏ", "quote": "Đi Cannes cùng đạo diễn!" }
+  },
+
+  "flow": [
+    { "act": "Chuẩn bị", "steps": [
+      { "title": "Kiểm tra vật liệu", "note": "Sổ tay DM, 6 kịch bản nhân vật, 6 kịch bản cuối, 10 thẻ lộ lỗi (A4), 6 thẻ Tin đồn (A5), 12 kịch bản in (3 vở × 4), 12 thẻ quảng cáo.\nĐạo cụ: bảng clapper; nước giấm/rượu (Màn 1); cành cây, ống tiêm ×2, tiền giấy, móng tay giả (Màn 3); mũ quan, dao chuối (Màn 4); long bào, phất trần, chiếu chỉ “Trạng Nguyên”, móng tay giả (Màn 5); cúp.\nGậy selfie/giá đỡ + điện thoại quay." },
+      { "title": "Nguyên tắc dẫn", "note": "Tuyệt đối KHÔNG lộ bạn là đạo diễn trước Màn 2. Từ lúc người chơi ngồi xuống là đã “ghi hình”.\nĐây là bản PIA vui nhộn: ưu tiên động viên, khích lệ; đừng để người chơi quá bận tâm thắng thua hay số fan." }
+    ]},
+    { "act": "Mở màn", "time": "5 phút", "steps": [
+      { "title": "Phát BGM 1", "bgm": 1 },
+      { "title": "Hỏi CP trước khi chia bản", "note": "Hỏi nhóm có CP không, có ngại bị tách không. Nếu không muốn tách: ưu tiên cặp Ăn mày – Ông chủ hoặc Bộ khoái – Trạng sư." },
+      { "title": "Mở màn & chia vai", "say": "Chào mừng mọi người! Kịch bản hôm nay tên 《Gánh hát ô hợp》… “Cả thế giới này chính là một gánh hát ô hợp khổng lồ.” Và hôm nay, câu chuyện của chúng ta cũng diễn ra tại một huyện nha… ô hợp chẳng kém. Kịch bản có sáu nhân vật: ba nam, ba nữ.", "note": "Vừa giới thiệu vừa đặt 6 quyển nhân vật lên bàn (lời giới thiệu từng vai ở tab Người chơi khi chọn vai). Người chơi có thể vào phòng ngay bây giờ bằng mã phòng — app chỉ hiện sảnh chờ, chưa lộ gì.", "showRoles": true },
+      { "title": "Dẫn nhập vai", "say": "Tuy chúng ta là gánh hát ô hợp, nhưng đã nhận vai nào thì vẫn phải làm tròn vai ấy. Với một thành viên gánh hát ô hợp, điều quan trọng nhất là gì? — NHẬP VAI! Nhớ chưa? Tốt! Vậy chuẩn bị sẵn sàng… ĐẠI HÍ KHAI MÀN!" },
+      { "title": "Đọc Màn 1 — chuyển BGM 2", "bgm": 2 }
+    ]},
+    { "act": "Màn 1", "time": "45 phút", "steps": [
+      { "title": "DM vào vai Khâm sai", "note": "Khâm sai: tính khí quái gở, tham lam, cực thích hóng chuyện. Vừa giữ uy vừa khoa trương hài hước. Chuẩn bị 6 thẻ Tin đồn + nước giấm/rượu.", "bgm": 3 },
+      { "title": "Tiểu kịch trường", "say": "Khụ khụ… Lắm bụi thật đấy! Cái huyện nha này nát tới mức này luôn à? Đến chữ “Treo” trong “Gương sáng treo cao” cũng bị mất luôn là thế nào? … Ta là khâm sai vừa được triều đình bổ nhiệm. Từng người nói cho bản quan nghe — Các ngươi rốt cuộc là ai?", "note": "Người chơi tự đọc phần tự giới thiệu trong kịch bản." },
+      { "title": "Chia sẻ thẻ Tin đồn huyện Tiêu Dao", "note": "Đưa từng thẻ, đọc to rồi để từng người tự giải thích. Không ép nói thật — chống chế, bẻ lái càng vui càng tốt." },
+      { "title": "Hỏi vụ án & tác phong quan trường", "say": "Bản quan tới Tiêu Dao có hai việc: điều tra tác phong quan trường, tìm hiểu dân tình… Ông chủ tửu lâu, nói xem vừa rồi đã xảy ra chuyện gì? … Bộ khoái, huyện lệnh và sư gia có vấn đề về tác phong hay không? Có bản quan chống lưng!", "note": "Nếu nhắc “một nghìn lượng”: “Sắp bằng tiền bản quan tiêu trong một ngày rồi đấy!”. Nếu Bộ khoái bênh huyện lệnh → hỏi Trạng sư – Ông chủ – Ăn mày." },
+      { "title": "Trò mời rượu (Trò chơi 1)", "say": "Huyện Tiêu Dao có phong tục gì? … Mời rượu à? Hay đấy! Rượu này có tên — GIANG ĐẠI BẠCH! Uống vào cường thân kiện thể! Hoạt huyết thông cân! Vào miệng êm — một đường xuống họng!", "note": "Luật: lần lượt mời người khác, không đáp lễ người vừa mời mình. Người khác thấy vi phạm quy tắc mình biết → hét “Vô phép!”, đúng → “Có quy cũ!”. Bao nhiêu tiếng “Vô phép” = phạt bấy nhiêu ngụm. Sau 2 vòng chưa tìm đủ → cho mỗi người tự nói quy tắc.\n6 quy tắc: Ông chủ — ly mình cao hơn ly người kia; Sư gia — mình đứng, người kia ngồi; Huyện lệnh — hai tay nâng ly; Bộ khoái — lắc đầu sang phải; Trạng sư — lắc đầu sang trái; Ăn mày — đọc một câu thơ.\nCuối: cả 6 đứng dậy mời Khâm sai → Khâm sai hoảng hốt lùi lại.\n★ Ghi nhớ người nổi bật nhất (chọn ở ô bên dưới) để Màn 2 cộng 50 fan.", "pickBest": true },
+      { "title": "Quay lại vụ án + hô CẮT", "say": "Rốt cuộc ai là người bị oan? … Ông chủ tửu lầu! Ngươi có bị oan không? … Vậy địa chỉ tiệm của ngươi, có lẽ nên trao cho ta Khâm sai này rồi đó? … To gan! … CẮT! Ta gợi ý mãi mà! Nhịp điệu hỏng hết rồi!", "note": "Dù người chơi đưa hay không đưa địa chỉ, đều nhíu mày, lắc đầu rồi hô CẮT — thoát vai, lộ thân phận Đạo diễn. Nhắc đọc Màn 2." },
+      { "title": "Đọc Màn 2 — chuyển BGM 4", "bgm": 4 }
+    ]},
+    { "act": "Màn 2", "time": "20 phút", "steps": [
+      { "title": "DM là Đạo diễn — chuyển BGM 5", "bgm": 5, "note": "Có thể thêm áo gile đạo diễn, mũ lưỡi trai. Chuẩn bị 10 thẻ lộ lỗi + tiền giấy đạo cụ." },
+      { "title": "Kể về cảnh quay lộ lỗi", "say": "Vừa dặn các bạn nhập vai không được lộ lỗi mà! Những cảnh vừa quay — tất cả đều lộ lỗi hết trơn rồi!", "note": "Câu dẫn: Huyện lệnh, sao lệnh tiễn cầm tay không ném? · Bộ khoái, dao đâu rồi sao thành chuối? · Trạng sư, bạc đâu rồi? · Sư gia, không quạt mà cứ ho khan? · Ông chủ, nhảy tưng tưng định làm Tigger hả? · Ăn mày, nhổ ra cái gì xanh thế?\nAi thừa nhận và có lý do → thưởng vài tờ tiền giấy (rộng rãi)." },
+      { "title": "Nguyên nhân gốc — muốn đi Cannes", "say": "Người khác diễn không tốt thì các bạn được lợi gì? … Tất cả đều muốn đi Cannes hả? Phải thỏa 2 điều kiện: diễn hay và có lượng fan! Để ta thu thập tài khoản của các bạn, giúp các bạn tăng fan!" },
+      { "title": "Mở app: Công bố fan", "stage": "fans", "say": "Mọi người lật sang trang tiếp theo, vào tài khoản cá nhân của mình. (Đọc MÃ PHÒNG cho người chơi nếu ai chưa vào.) Tài khoản sẽ cập nhật theo tiến trình bộ phim — lưu lại làm kỷ niệm nhé!", "note": "Giới thiệu 4 mục: Trang chủ (xem động thái, nhớ like cho đạo diễn; nhận like cũng tăng fan) · Tin nhắn · Đăng bài · Của tôi." },
+      { "title": "Xóa 10.000 fan ảo của Huyện lệnh", "say": "Ơ không đúng rồi — hệ thống backend phản ánh Huyện lệnh có 10.000 fan ảo! Fan ảo không tính đâu nhé, phải xóa đi!", "action": "zombie" },
+      { "title": "+50 fan cho người mời rượu xuất sắc", "say": "Lúc nãy trong màn mời rượu, bạn XXX (gọi đúng tên vai) được fan liên tục ủng hộ — tăng thêm 50 fan!", "action": "bestDrinker" },
+      { "title": "Giới thiệu chia sẻ trợ lực", "say": "Chỉ cần chia sẻ bài đăng của đoàn ra ngoài, có bạn bè trợ lực là mỗi lần tăng 100 fan, tối đa 3 lần! Khi quay xong, ai nhiều fan nhất — ta sẽ dẫn người đó đi Cannes!" },
+      { "title": "Trò chơi 2: Đố cảnh lộ lỗi", "stage": "g2", "say": "Ta có sưu tầm mười cảnh quay lộ lỗi. Mỗi thẻ đoán 2 lần: tên phim và điểm lộ lỗi. Người đầu tiên đúng +50 fan. Ai muốn làm người ghi điểm không?", "note": "Người ghi điểm +50 fan (cộng tay ở Quản lý fan). Đẩy ghế thành hàng ngang cho công bằng. Đừng để tay che điểm lộ lỗi! Đáp án ở bảng của trò chơi." },
+      { "title": "Cổ vũ khí thế", "say": "Các bạn có tự tin quay tốt bộ 《Gánh hát ô hợp》 không! (CÓ~~~!) … Passion là quan trọng nhất!!!", "note": "Chưa đủ nhiệt thì hỏi lại. Nhắc đọc Màn 3." },
+      { "title": "Đọc Màn 3 — chuyển BGM 6", "bgm": 6 }
+    ]},
+    { "act": "Màn 3", "time": "70 phút", "steps": [
+      { "title": "Chuyển BGM 7", "bgm": 7, "note": "Chuẩn bị: bảng clapper, cành cây, tiền giấy, ống tiêm ×2, móng tay giả, thẻ kiểm tra diễn xuất, 12 kịch bản in." },
+      { "title": "Trả đũa: kiểm tra phẩm hạnh diễn viên", "say": "Ta chỉ làm việc với lão Thường, không biết gì về những người khác. Mọi người tự giới thiệu quan hệ… Các bạn là người một nhà, hiểu nhau nhất — cứ thoải mái vạch trần nhau! Bắt đầu từ lão Thường đi!", "note": "15–20 phút là đủ. Nếu chưa sôi nổi dùng câu dẫn bên dưới.", "showConflicts": true },
+      { "title": "Lời đồn từ hàng xóm", "stage": "rumors", "say": "Để tự nói về nhau vẫn chưa khách quan — xem xem có tin nhắn nào từ hàng xóm không! Hiểu Hiểu trẻ nhất, kể trước đi!", "note": "Mỗi người nhận 2 tin ngẫu nhiên (15 tin, 3 tin không xuất hiện). Không cộng/trừ fan giữa chừng. Kết thúc: cộng 50–200 fan cho 1–3 người (gộp cả phần Trả đũa)." },
+      { "title": "Trò chơi 3: Kịch câm", "stage": "g3", "say": "Có 6 đoạn phim, các bạn ghép thành từng cặp — mỗi nhóm diễn 2 đoạn, các nhóm còn lại đoán. Đoán đúng tên phim +150/người, đúng cảnh +150/người; nhóm diễn được đoán đúng cả hai cũng +150/người.", "note": "Người diễn không được phát ra âm thanh. Khó đoán thì gợi ý: tên phim mấy chữ, thể loại, tên diễn viên. Xem video riêng, đừng thảo luận công khai." },
+      { "title": "Trò chơi 4: Diễn kịch bản chuyển BGM", "stage": "g4", "say": "Fan bình chọn ba đoạn kịch cực hay. Mỗi đoạn 4 diễn viên — nhóm bạn xác định 2 vai rồi mời 1 người từ mỗi nhóm còn lại, mỗi người diễn 2 vở! Nhóm nhiều fan nhất được chọn kịch bản trước. Có 10 phút học video. Được phép THÊM CẢNH!", "note": "Thứ tự: Cây → Đàn ông → Mẹ kế. Khi 4 người diễn: 1 người quay phim, 1 người làm giám đốc âm nhạc (chuyển BGM cảm xúc). Làm mẫu 3 kiểu BGM trước khi diễn. Hô: “Tất cả vào vị trí! 3! 2! 1! Action!” (đánh bảng)." },
+      { "title": "Chuyển lại BGM 7 & tổng kết", "bgm": 7, "say": "Diễn xuất tuyệt vời! Ba đoạn video vừa quay — đăng lên nhóm đoàn phim nhé!" },
+      { "title": "Đổi “nhân vật” lần 1", "stage": "swap1", "say": "Nhiều fan đặc biệt thích một số nhân vật — vào vai đó thì fan của nhân vật sẽ theo dõi bạn luôn. Ta cho phép đổi nhân vật! Xem tin nhắn của ta — người ít fan nhất chọn trước.", "note": "Mỗi người 60 giây, hết giờ chọn ngẫu nhiên. Xong cả 6 → nhắc mọi người bấm [Đăng bài]." },
+      { "title": "Đọc Màn 4 — chuyển BGM 11", "bgm": 11, "say": "Nghỉ ngơi một chút — ta phát kịch bản mới! Ai đã sẵn sàng quay rồi?" }
+    ]},
+    { "act": "Màn 4", "time": "15 phút", "steps": [
+      { "title": "Tin tốt: Kim chủ đầu tư", "note": "DM hứng khởi như nhặt được 100 triệu! Chuẩn bị giá đỡ điện thoại, 12 thẻ quảng cáo, mũ quan (Huyện lệnh), dao chuối (Bộ khoái).", "say": "Phim của chúng ta được “Kim Chủ Bố Bố” chú ý, họ muốn đầu tư! Còn nhớ quảng cáo GIANG ĐẠI BẠCH ta chèn hôm đó không! 12 nhà tài trợ — mỗi người 2 quảng cáo! Chèn khéo thì họ đẩy 5.000–6.000 fan cho các bạn!" },
+      { "title": "Trò chơi 5: Rút & quét thẻ quảng cáo", "stage": "g5", "say": "Tự rút đi, ai rút được gì thì dùng đó! Mỗi quảng cáo chỉ có một cơ hội chèn!", "note": "Úp thẻ (mặt hình người đỏ lên trên) cho mỗi người rút 2 thẻ → quét QR trên thẻ hoặc nhập mã thẻ (QC01…QC12) trong app. Đủ 12 → bấm [Xác nhận chèn]." },
+      { "title": "Lên sân khấu", "note": "Đặt máy quay cố định. Vị trí (trái → phải nhìn từ máy quay): Sư gia | Huyện lệnh | Ông chủ | Ăn mày | Trạng sư | Bộ khoái.\nĐạo cụ: dao chuối (Bộ khoái), mũ quan (Huyện lệnh), bảng clapper.", "say": "Được phép thêm cảnh! Khi đọc quảng cáo phải hướng mặt về ống kính! Căn cứ lời tường thuật của đạo diễn để di chuyển. 3, 2, 1, Gánh Hát Ô Hợp, Action!" },
+      { "title": "Biểu diễn — chuyển BGM 12", "bgm": 12, "note": "DM đọc tường thuật; đến vị trí [1]–[12] dừng lại nhường người chơi đọc quảng cáo, nhắc nhìn ống kính. Kịch bản có tên quảng cáo ở màn hình Trò chơi 5." },
+      { "title": "CẮT & kết toán quảng cáo", "say": "Cắt! Biểu diễn tuyệt vời quá! Quảng cáo chèn rất khéo!! Kim Chủ rất hài lòng, lượt đẩy đã sẵn sàng!", "note": "Bấm [Kết toán] ở Trò chơi 5 → người chơi bấm [Đăng bài]. Nhắc đọc Màn 5." },
+      { "title": "Đọc Màn 5 — phát BGM 13", "bgm": 13 }
+    ]},
+    { "act": "Màn 5", "time": "25 phút", "steps": [
+      { "title": "Chuyển BGM 14", "bgm": 14, "note": "Long bào cất sẵn chỗ dễ lấy. Chuẩn bị 6 kịch bản cuối + đạo cụ." },
+      { "title": "Đổi “nhân vật” lần 2", "stage": "swap2", "say": "Qua màn quảng cáo, fan của các nhân vật tăng vọt. Ta cho thêm một lượt đổi nhân vật — ai ít fan nhất chọn trước.", "note": "Kết quả lần này quyết định KỊCH BẢN CUỐI + ĐẠO CỤ BÍ MẬT của từng người (xem bảng ở màn đổi vai)." },
+      { "title": "Cổ vũ khí thế", "say": "Cảnh đại chiến cuối cùng rồi! Các bạn — đã sẵn sàng lên sân khấu chưa? (Sẵn sàng~~~!) Có tự tin quay tốt không! (CÓ~~~!)" },
+      { "title": "Phát kịch bản cuối & đạo cụ riêng", "say": "Lần lượt đến gặp ta riêng nhận kịch bản cuối! Đọc kỹ tiểu sử nhân vật! Đạo cụ cất vào tay áo — đừng để người khác thấy.", "note": "Hỏi “Promax”, “XT” là gì → là phiên bản cuối của nhân vật, như phiên bản cao nhất của điện thoại.", "showFinal": true },
+      { "title": "Vị trí đứng", "note": "Huyện lệnh có một ghế, Sư gia đứng sau. Phía đối diện: Trạng sư, Ăn mày, Ông chủ (ngang hàng hoặc Ăn mày & Ông chủ sau Trạng sư). Bộ khoái đứng riêng giữa hai phe." },
+      { "title": "Chuyển BGM 15 — mở màn đại chiến", "bgm": 15, "say": "Màn đại chiến này chứa đựng bí mật kinh thiên động địa, mỗi người đều là nhân vật không thể thiếu! … 3, 2, 1, Gánh Hát Ô Hợp Màn Cuối, Action!" },
+      { "title": "BGM 16 — khi Huyện lệnh chỉ vào trán Ông chủ", "bgm": 16 },
+      { "title": "BGM 17 — Ăn mày “Giáp trụ hợp thể!”", "bgm": 17, "note": "Đạo diễn khoác long bào lên người chơi. Hoàng thượng đi vòng quanh sân, tạo dáng ở trung tâm." },
+      { "title": "Quay lại BGM 16", "bgm": 16, "note": "Đến đoạn “xác chết”: Đạo diễn lên sân khấu nằm xuống đóng xác Khâm sai." },
+      { "title": "Tóm tắt kết thúc", "say": "Đại nội tổng quản bị bắt giam, 5 xe bạc được phát cho dân… Huyện lệnh cũ theo Hoàng thượng về kinh… Gánh Hát Ô Hợp — Hoàn thành quay phim!!!" },
+      { "title": "Chuyển BGM 18 — Doanh thu quảng cáo", "bgm": 18, "stage": "adrev", "say": "Ta tuyên bố — 《Gánh hát ô hợp》 hoàn thành quay phim mỹ mãn! Lượt đẩy từ nhà quảng cáo cũng đã về đủ! Hãy xem số fan cuối cùng!" },
+      { "title": "Chuyển BGM 19 — Lễ trao giải", "bgm": 19, "stage": "awards", "say": "Kính gửi các bạn fan thân mến! Kính gửi các fan điện ảnh toàn thế giới! Đây là lễ trao giải Fan của 《Gánh hát ô hợp》 năm 2026 tại (tên cửa hàng)!", "note": "ĐỪNG bấm [Kết toán] cho tới khi trao xong tất cả giải và công bố người đi Cannes." },
+      { "title": "Chụp ảnh lưu niệm", "say": "Cuối cùng ta muốn chụp một bức ảnh tập thể! Cùng hô “Gánh Hát Ô Hợp quay phim đại cát!” … Các bạn — Cannes hẹn gặp!", "note": "Nhắc lật trang cuối đọc Vĩ thanh." }
+    ]},
+    { "act": "Vĩ thanh", "time": "10 phút", "steps": [
+      { "title": "Phát BGM 20", "bgm": 20 },
+      { "title": "Mở Vĩ thanh — trang nhân vật chính", "stage": "ending", "say": "Lời kết của màn cuối không còn là “cấm đi qua” nữa, mà là lời chúc vạn sự thuận buồm. Dù thế giới này là một gánh hát ô hợp khổng lồ — vẫn phải bước lên sân khấu, có dũng khí trở thành nhân vật chính! Mọi người có thể tạo trang nhân vật chính của riêng mình.", "note": "Người chơi sửa tên, câu khẩu hiệu, chọn ảnh rồi [Lưu ảnh]." },
+      { "title": "Cảm ơn & đóng game", "say": "Cảm ơn tất cả mọi người! 《Gánh hát ô hợp》 hoàn toàn quay xong!", "note": "Bấm [Đóng game] ở tab Phòng → điện thoại người chơi hiện màn đánh giá. Sau khi đóng không thể mở lại.", "action": "close" }
+    ]}
+  ]
+}

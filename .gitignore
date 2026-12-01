@@ -14,7 +14,6 @@ dist/
 downloads/
 eggs/
 .eggs/
-lib/
 lib64/
 parts/
 sdist/
@@ -211,6 +210,13 @@ tempCodeRunnerFile.py
 # Ruff stuff:
 .ruff_cache/
 
+# Copied legacy assets are served from public/ and repeated under public/legacy/legacy/.
+public/legacy/css/
+public/legacy/img/
+public/legacy/js/
+public/legacy/media/
+public/legacy/legacy/
+
 # PyPI configuration file
 .pypirc
 
@@ -221,3 +227,26 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Dữ liệu phòng chơi (sinh ra khi chạy)
+data/
+node_modules/
+.next/
+.env.local
+.env.*.local
+*.env
+.env.*
+!.env.example
+.vercel
+*.tsbuildinfo
+coverage/
+test-results/
+playwright-report/
+*.log
+*.tmp
+
+# Python runtime and test artifacts
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/

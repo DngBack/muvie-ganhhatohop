@@ -1,0 +1,132 @@
+/* App người chơi — mạng xã hội của đoàn phim, phong cách phim trường cổ trang */
+.p-head { display: flex; align-items: center; gap: 10px; }
+.p-head .brand img { height: 34px; }
+.p-head .code { margin-left: auto; font-size: 12px; color: var(--muc-3); text-align: right; line-height: 1.2; }
+
+/* --- màn vào phòng --- */
+.hero {
+  position: relative; border-radius: 22px; overflow: hidden; border: 3px solid var(--muc);
+  box-shadow: 6px 6px 0 var(--muc); background: #f4e9d5;
+}
+.hero img { width: 100%; aspect-ratio: 3/3.2; object-fit: cover; object-position: top; }
+.hero .cap {
+  position: absolute; inset: auto 0 0 0; padding: 40px 16px 14px;
+  background: linear-gradient(transparent, rgba(42,19,12,.92)); color: #F6EDDC;
+}
+.hero .cap .t { font-family: var(--font-but); font-size: 30px; color: #fff; }
+
+.role-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.role-card {
+  position: relative; border-radius: 16px; overflow: hidden; border: 2px solid var(--muc);
+  background: var(--the); cursor: pointer; text-align: left; padding: 0; box-shadow: 3px 3px 0 var(--muc);
+  transition: transform .08s;
+}
+.role-card:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--muc); }
+.role-card img { width: 100%; aspect-ratio: 3/3.6; object-fit: cover; object-position: center 18%; }
+.role-card .meta { padding: 8px 10px 10px; }
+.role-card .rn { font-family: var(--font-but); font-size: 22px; color: var(--son); line-height: 1.1; }
+.role-card .cn { font-weight: 700; font-size: 13px; }
+.role-card .st { position: absolute; top: 8px; right: 8px; }
+.role-card.busy { opacity: .55; }
+.role-card.sel { outline: 4px solid var(--son); }
+
+/* --- sảnh chờ --- */
+.lobby-poster { border-radius: 18px; overflow: hidden; border: 3px solid var(--muc); box-shadow: 6px 6px 0 var(--muc); }
+.lobby-poster img { width: 100%; }
+.waiting { display: flex; gap: 6px; justify-content: center; margin: 8px 0; }
+.waiting i { width: 8px; height: 8px; border-radius: 50%; background: var(--son); animation: bob 1s infinite; }
+.waiting i:nth-child(2) { animation-delay: .15s; } .waiting i:nth-child(3) { animation-delay: .3s; }
+@keyframes bob { 50% { transform: translateY(-6px); opacity: .5; } }
+
+/* --- dải avatar fan --- */
+.fan-strip { display: flex; gap: 4px; overflow-x: auto; padding: 4px 0 10px; scrollbar-width: none; }
+.fan-strip::-webkit-scrollbar { display: none; }
+.fan-chip { flex: 1 1 0; min-width: 50px; display: flex; flex-direction: column; align-items: center; gap: 8px; }
+.fan-chip .av { width: 46px; } .fan-chip .av img { width: 46px; height: 46px; }
+.fan-chip .n { font-size: 12px; font-weight: 800; font-variant-numeric: tabular-nums; }
+.fan-chip.me .n { color: var(--son); }
+.fan-chip.off { opacity: .45; }
+
+/* --- bảng tin --- */
+.post { background: var(--the); border: 1px solid var(--vien); border-radius: 18px; overflow: hidden; box-shadow: var(--bong); }
+.post + .post { margin-top: 14px; }
+.post .ph { display: flex; align-items: center; gap: 10px; padding: 12px 12px 8px; }
+.post .ph .who { font-weight: 800; line-height: 1.2; }
+.post .pimg { width: 100%; max-height: 440px; object-fit: cover; object-position: top; background: var(--giay-2); }
+.post .pc { padding: 10px 14px 4px; white-space: pre-wrap; }
+.post .pc .hash { color: var(--son); font-weight: 700; }
+.post .pf { display: flex; align-items: center; gap: 8px; padding: 6px 8px 10px; }
+.like-btn { display: inline-flex; align-items: center; gap: 6px; border: 0; background: transparent; cursor: pointer; padding: 8px 10px; border-radius: 999px; font-weight: 700; color: var(--muc-2); }
+.like-btn.on { color: var(--giam); }
+.like-btn:disabled { cursor: default; }
+.dir-av { width: 48px; height: 48px; border-radius: 50%; background: var(--muc); display: grid; place-items: center; border: 2px solid var(--muc); flex: none; }
+.dir-av svg { width: 28px; height: 28px; }
+
+.ad-card {
+  border-radius: 14px; color: #fff; padding: 18px 16px; position: relative; overflow: hidden; min-height: 120px;
+  display: flex; flex-direction: column; justify-content: flex-end;
+}
+.ad-card::after { content: "QUẢNG CÁO"; position: absolute; top: 10px; right: 12px; font-size: 10px; font-weight: 800; letter-spacing: 2px; opacity: .8; }
+.ad-card .b { font-family: var(--font-but); font-size: 28px; line-height: 1.1; }
+.ad-card .p { font-size: 12px; opacity: .85; text-transform: uppercase; letter-spacing: 1px; }
+.ad-card .s { font-weight: 600; margin-top: 4px; }
+.ad-grid { display: grid; gap: 8px; padding: 0 12px; }
+
+/* --- tin nhắn --- */
+.thread { display: flex; gap: 12px; align-items: center; padding: 12px 4px; border-bottom: 1px solid var(--vien); cursor: pointer; }
+.thread .last { color: var(--muc-3); font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.npc-av { width: 48px; height: 48px; border-radius: 50%; display: grid; place-items: center; font-weight: 800; color: #fff; flex: none; font-size: 18px; border: 2px solid var(--muc); }
+.chat { display: flex; flex-direction: column; gap: 10px; padding-bottom: 20px; }
+.bub { max-width: 86%; background: var(--the); border: 1px solid var(--vien); border-radius: 4px 16px 16px 16px; padding: 10px 12px; box-shadow: var(--bong); }
+.bub .t { font-size: 11px; color: var(--muc-3); margin-top: 4px; }
+.bub.fan { border-left: 4px solid var(--tang); }
+.bub.fan.neg { border-left-color: var(--giam); }
+.bub video { width: 100%; border-radius: 10px; background: #000; margin-top: 6px; max-height: 60vh; }
+.vid-miss { background: var(--muc); color: var(--giay); border-radius: 10px; padding: 18px; text-align: center; font-size: 13px; margin-top: 6px; }
+.script { font-size: 14px; }
+.script p { margin: 0 0 8px; }
+.script .n { color: var(--muc-2); font-style: italic; }
+.script .l b { color: var(--son); }
+.slot { display: block; border: 2px dashed var(--muc-3); border-radius: 10px; padding: 6px 10px; margin: 4px 0 10px; font-weight: 700; }
+.slot.mine { border: 2px solid var(--son); background: color-mix(in srgb, var(--son) 12%, transparent); }
+
+.cast-table { width: 100%; border-collapse: collapse; margin-top: 8px; font-size: 14px; }
+.cast-table td { padding: 6px 4px; border-bottom: 1px dashed var(--vien); }
+
+/* --- đổi vai --- */
+.swap { border: 3px solid var(--son); border-radius: 20px; background: var(--the); padding: 14px; box-shadow: 0 10px 40px rgba(168,50,28,.25); }
+.swap .timer { font-size: 40px; font-weight: 800; color: var(--son); font-variant-numeric: tabular-nums; line-height: 1; }
+.order { display: flex; gap: 6px; overflow-x: auto; padding: 8px 0 10px; }
+.order .o { flex: none; display: flex; flex-direction: column; align-items: center; gap: 6px; font-size: 11px; width: 60px; opacity: .55; }
+.order .o.cur { opacity: 1; }
+.order .o.cur img { outline: 3px solid var(--son); outline-offset: 2px; }
+.order .o.done { opacity: .9; }
+.pick-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.pick { border: 2px solid var(--muc); border-radius: 12px; overflow: hidden; background: var(--the); padding: 0; cursor: pointer; text-align: center; }
+.pick img { width: 100%; aspect-ratio: 1; object-fit: cover; object-position: center 15%; }
+.pick .nm { font-weight: 800; font-size: 13px; padding: 4px 2px 0; }
+.pick .bn { font-size: 12px; color: var(--tang); font-weight: 800; padding-bottom: 6px; }
+.pick:disabled { opacity: .3; cursor: not-allowed; }
+
+/* --- trang cá nhân --- */
+.profile { text-align: center; padding: 22px 16px; position: relative; overflow: hidden; }
+.profile::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 70px; background: var(--son); }
+.profile > * { position: relative; }
+.profile .av { margin: 18px auto 14px; }
+.big-fans { font-size: 38px; font-weight: 800; color: var(--son); line-height: 1; font-variant-numeric: tabular-nums; }
+.badges { display: flex; gap: 6px; justify-content: center; flex-wrap: wrap; margin-top: 10px; }
+
+/* --- soạn bài --- */
+.composer img { width: 100%; border-radius: 12px; border: 2px solid var(--muc); max-height: 50vh; object-fit: cover; object-position: top; }
+
+/* --- UGC --- */
+.ugc-prev { width: 100%; border-radius: 12px; border: 2px solid var(--muc); background: var(--giay-2); }
+.ugc-nav { display: flex; gap: 10px; align-items: center; justify-content: center; margin: 10px 0; }
+
+.stars { display: flex; gap: 6px; justify-content: center; font-size: 36px; }
+.stars button { border: 0; background: transparent; cursor: pointer; color: var(--giay-3); }
+.stars button.on { color: var(--vang); }
+
+.fab { position: fixed; right: 16px; bottom: 92px; z-index: 35; }
+.banner { border-radius: 16px; padding: 14px; background: var(--muc); color: var(--giay); display: flex; gap: 12px; align-items: center; }
+.banner .but { font-size: 22px; color: #fff; }

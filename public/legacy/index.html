@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#D2452A">
+<title>Gánh hát ô hợp</title>
+<link rel="icon" href="img/avatars/huyenlenh.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;800&family=Charm:wght@700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/theme.css">
+<style>
+  .land { min-height: 100dvh; display: flex; flex-direction: column; justify-content: center; }
+  .poster { border: 3px solid var(--muc); border-radius: 22px; overflow: hidden; box-shadow: 8px 8px 0 var(--muc); }
+  .poster img { width: 100%; aspect-ratio: 1/1; object-fit: cover; object-position: top; }
+  .big { display: block; text-align: left; padding: 18px; border-radius: 18px; text-decoration: none; color: inherit; border: 2px solid var(--muc); box-shadow: 4px 4px 0 var(--muc); background: var(--the); }
+  .big .t { font-family: var(--font-but); font-size: 28px; color: var(--son); line-height: 1.1; }
+  .big:active { transform: translate(2px,2px); box-shadow: 2px 2px 0 var(--muc); }
+  .big.dm { background: var(--muc); color: var(--giay); }
+  .big.dm .t { color: #FFD9A8; }
+</style>
+</head>
+<body>
+<div class="wrap land stack">
+  <div class="poster"><img src="img/poster.jpg" alt="Gánh hát ô hợp"></div>
+  <div class="center"><img src="img/logo-red.png" alt="草台班子" style="height:70px;margin:8px auto 0"><div class="but" style="font-size:30px;color:var(--son)">Gánh hát ô hợp</div></div>
+  <a class="big" href="/play"><div class="t">Tôi là người chơi</div><div class="small muted">Nhập mã phòng DM đưa, chọn nhân vật của bạn.</div></a>
+  <a class="big dm" href="/dm"><div class="t">Tôi là DM</div><div class="small" style="opacity:.8">Mở game, dẫn kịch bản, quản lý fan & âm thanh.</div></a>
+</div>
+</body>
+</html>

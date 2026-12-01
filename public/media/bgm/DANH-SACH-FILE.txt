@@ -1,0 +1,24 @@
+# Nhạc nền BGM 1–20 — đặt đúng tên file dưới đây (mp3)
+
+bgm01.mp3  ←  BGM 1: Du nhàn tự tại 悠闲自在
+bgm02.mp3  ←  BGM 2: Vũ Lâm Ngoại Truyện – Làng tân thủ 武林外传-新手村
+bgm03.mp3  ←  BGM 3: Hài hước (Khâm sai vào sân) 幽默
+bgm04.mp3  ←  BGM 4: Đối thoại hài cổ trang 古装幽默对话
+bgm05.mp3  ←  BGM 5: Hài hước vui nhộn 搞笑滑稽
+bgm06.mp3  ←  BGM 6: Bài hát thần kinh 神经病之歌
+bgm07.mp3  ←  BGM 7: Vòng lặp tình yêu 恋爱循环
+bgm08.mp3  ←  BGM 8: Nhất Tiễn Mai 一剪梅
+bgm09.mp3  ←  BGM 9: Vô pháp tha thứ 无法原谅
+bgm10.mp3  ←  BGM 10: Em là gió anh là cát 你是风儿我是沙
+bgm11.mp3  ←  BGM 11: Hoan hỷ 欢沁
+bgm12.mp3  ←  BGM 12: Tiếng trống sân khấu 戏鼓
+bgm13.mp3  ←  BGM 13: Gia đình có con 家有儿女
+bgm14.mp3  ←  BGM 14: Dắt tay nhau đi hội chùa 手牵手逛庙会
+bgm15.mp3  ←  BGM 15: Truy đuổi 追逐
+bgm16.mp3  ←  BGM 16: Trộm công 偷功
+bgm17.mp3  ←  BGM 17: Kỳ tích tái hiện 奇迹再现
+bgm18.mp3  ←  BGM 18: Đi chơi おでかけ
+bgm19.mp3  ←  BGM 19: Hào dũng thất giao long 豪勇七蛟龙
+bgm20.mp3  ←  BGM 20: Happy Tree Friends
+
+Đổi tên/đường dẫn khác: sửa trong content/game.json.

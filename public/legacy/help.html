@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#D2452A">
+<title>Trợ lực · Gánh hát ô hợp</title>
+<link rel="icon" href="img/avatars/huyenlenh.jpg">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;800&family=Charm:wght@700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/theme.css">
+</head>
+<body>
+<div class="wrap stack" id="app"><div class="spin"></div></div>
+<script src="js/common.js"></script>
+<script>
+(async () => {
+  const q = new URLSearchParams(location.search);
+  const room = q.get("room"), cid = q.get("c");
+  const app = document.getElementById("app");
+  const C = await G.loadContent();
+  const ch = C.charMap[cid];
+  if (!room || !ch) { app.innerHTML = `<div class="card center">Link trợ lực không hợp lệ.</div>`; return; }
+  const own = (G.store.get("ghoh.player.sessions", {}))[room];
+  let helper = G.store.get("ghoh.helper");
+  if (!helper) { helper = Math.random().toString(36).slice(2) + Date.now().toString(36); G.store.set("ghoh.helper", helper); }
+  app.innerHTML = `
+    <div class="card ink center stack">
+      <img src="img/logo-red.png" alt="" style="height:64px;margin:0 auto">
+      <div class="but" style="font-size:26px;color:var(--son)">Đoàn phim 《Gánh hát ô hợp》</div>
+      <img src="img/avatars/${ch.startRole}.jpg" alt="" style="width:120px;height:120px;border-radius:50%;border:3px solid var(--muc);margin:0 auto;object-fit:cover">
+      <div><b style="font-size:20px">${G.esc(ch.name)}</b><div class="small muted">đang cần bạn trợ lực để đi Cannes!</div></div>
+      ${own ? `<div class="small" style="color:var(--giam)">Bạn đang là người chơi trong phòng này — gửi link cho bạn bè ngoài đoàn phim nhé!</div>` :
+        `<button class="btn block" id="go">❤ Trợ lực +${C.config.shareBonus} fan</button>`}
+      <div id="res" class="small"></div>
+    </div>`;
+  const go = document.getElementById("go");
+  go && go.addEventListener("click", async () => {
+    go.disabled = true;
+    try {
+      const r = await G.api(`/api/rooms/${encodeURIComponent(room)}/help`, { charId: cid, helper });
+      document.getElementById("res").innerHTML = `<b class="up">Trợ lực thành công! (${r.count}/${C.config.shareMax})</b> Cảm ơn bạn ❤`;
+    } catch (e) { document.getElementById("res").innerHTML = `<b class="down">${G.esc(e.message)}</b>`; }
+  });
+})();
+</script>
+</body>
+</html>

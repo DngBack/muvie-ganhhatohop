@@ -1,0 +1,30 @@
+# Vercel only needs the Next.js application, game content, and public assets.
+.git/
+.env*
+.next/
+node_modules/
+.vercel/
+.github/
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+tests/
+server/
+requirements.txt
+LICENSE
+PhanTich_App_GanhHatOHop.md
+Gốc/
+Dịch/
+data/
+# Legacy route HTML is read by Next handlers; its copied assets are served from /public.
+public/legacy/css/
+public/legacy/img/
+public/legacy/js/
+public/legacy/media/
+public/legacy/legacy/
+*.log
+*.tmp
