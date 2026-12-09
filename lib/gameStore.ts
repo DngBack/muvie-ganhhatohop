@@ -232,7 +232,7 @@ export function makeRoom(code: string, pin: string, content: any): RoomState {
 
 export async function newRoomCode() {
   for (let i = 0; i < 20; i++) {
-    const code = String(randomInt(0, 1_000_000)).padStart(6, "0");
+    const code = String(randomInt(10_000_000, 100_000_000));
     if (!(await getRoom(code))) return code;
   }
   throw new Error("Không tạo được mã phòng, thử lại.");

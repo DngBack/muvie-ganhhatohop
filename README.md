@@ -13,7 +13,7 @@ Web app dùng để chạy kịch bản 《Gánh hát ô hợp》 theo đúng DM
 
 This deployment uses Next.js Route Handlers on Vercel, Supabase Postgres for room state, and Supabase Realtime for updates. The original Python engine is retained for reference and local regression tests; Vercel does not run it.
 
-1. Create a Supabase project and run `supabase/migrations/202612010001_game_rooms.sql` in the Supabase SQL Editor.
+1. For a new Supabase project, run the SQL migrations in `supabase/migrations/` in filename order in the SQL Editor. For a project that already has `game_rooms`, run only `202612090001_room_codes_eight_digits.sql` to upgrade it; do not rerun the original migration.
 2. Enable private Realtime channels for the project.
 3. Set these Vercel environment variables for Production, Preview, and Development:
    - `NEXT_PUBLIC_SUPABASE_URL`
@@ -29,7 +29,7 @@ For local development, copy `.env.example` to `.env.local`, fill in the Supabase
 Room snapshots are only read and written by the server-side service role. The SQL RPC validates room tokens and applies optimistic concurrency checks. Realtime uses short-lived room-scoped JWTs and private topics. `.gitignore` and `.vercelignore` keep local secrets, build output, and the unused Python engine artifacts out of source control or the Vercel upload.
 ## Cách vận hành một buổi chơi
 
-1. **DM** mở `/dm` → **Tạo phòng** → đặt mã PIN DM (4–8 số). App cấp **mã phòng 6 số**.
+1. **DM** mở `/dm` → **Tạo phòng** → đặt mã PIN DM (4–8 số). App cấp mã phòng ngẫu nhiên gồm **8 chữ số**.
 2. **Người chơi** mở `/play` (hoặc quét QR in trong kịch bản) → nhập mã phòng → chọn nhân vật. Trước Màn 2, app chỉ hiện “sảnh chờ” với vai của họ, không lộ chuyện đoàn phim.
 3. DM đi theo tab **Kịch bản**. Mỗi bước có lời thoại, ghi chú, nút phát BGM và nút **Mở giai đoạn** đúng thời điểm trong DM book:
    Công bố fan → Trò 2 Đố cảnh lộ lỗi → Lời đồn hàng xóm → Trò 3 Kịch câm → Trò 4 Kịch bản chuyển BGM → Đổi vai (1) → Trò 5 Chèn quảng cáo → Đổi vai (2) → Doanh thu quảng cáo → Trao giải → Vĩ thanh → Đóng game.

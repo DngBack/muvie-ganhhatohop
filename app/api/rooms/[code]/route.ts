@@ -7,7 +7,7 @@ export const dynamic = "force-dynamic";
 
 export async function GET(_request: Request, { params }: { params: Promise<{ code: string }> }) {
   const { code } = await params;
-  if (!/^\d{6}$/.test(code)) return NextResponse.json({ ok: false, error: "Mã phòng không hợp lệ." }, { status: 400 });
+  if (!/^(?:\d{6}|\d{8})$/.test(code)) return NextResponse.json({ ok: false, error: "Mã phòng không hợp lệ." }, { status: 400 });
   try {
     const room = await getRoom(code);
     if (!room) return NextResponse.json({ ok: false, error: "Không tìm thấy phòng. Kiểm tra lại mã phòng." }, { status: 404 });

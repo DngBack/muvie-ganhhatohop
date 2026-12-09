@@ -68,7 +68,7 @@ class Hub:
 
     def new_code(self) -> str:
         while True:
-            c = f"{random.randint(0, 999999):06d}"
+            c = str(random.randint(10_000_000, 99_999_999))
             if c not in self.rooms:
                 return c
 

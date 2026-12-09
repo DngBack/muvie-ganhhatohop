@@ -125,7 +125,7 @@
       <div class="small">Nhập mã phòng do DM cung cấp để vào đoàn.</div></div></div>
       <div class="card stack">
         <label class="lbl" for="code">Mã phòng</label>
-        <input id="code" class="field code-input" inputmode="numeric" maxlength="6" placeholder="••••••" value="${esc(S.code)}" autocomplete="off">
+        <input id="code" class="field code-input" inputmode="numeric" maxlength="8" placeholder="••••••••" value="${esc(S.code)}" autocomplete="off">
         <button class="btn block" data-a="enter">Vào phòng</button>
       </div>
       ${Object.keys(sessions()).length ? `<div class="card"><div class="lbl">Phòng đã vào trên máy này</div>
@@ -474,7 +474,7 @@
     switch (a) {
       case "enter": {
         const code = (G.$("#code")?.value || "").trim();
-        if (code.length !== 6) return toast("Mã phòng gồm 6 chữ số.", "err");
+        if (!/^(?:\d{6}|\d{8})$/.test(code)) return toast("Mã phòng gồm 8 chữ số.", "err");
         return openRoom(code);
       }
       case "resume": { S.code = d.code; return connect(sessions()[d.code]); }

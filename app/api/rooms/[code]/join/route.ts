@@ -11,7 +11,7 @@ export async function POST(request: Request, { params }: { params: Promise<{ cod
   const body = await request.json().catch(() => ({}));
   const charId = String(body.charId || "");
   const token = typeof body.token === "string" ? body.token : null;
-  if (!/^\d{6}$/.test(code)) return NextResponse.json({ ok: false, error: "Mã phòng không hợp lệ." }, { status: 400 });
+  if (!/^(?:\d{6}|\d{8})$/.test(code)) return NextResponse.json({ ok: false, error: "Mã phòng không hợp lệ." }, { status: 400 });
   try {
     const result = await withLockedRoom(code, (room) => {
       if (room.closed) throw new Error("Phòng này đã đóng game.");

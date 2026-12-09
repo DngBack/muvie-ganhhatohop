@@ -1,6 +1,6 @@
 -- Room snapshot store used by the existing game engine's persistence hook.
 create table if not exists public.game_rooms (
-  code text primary key check (code ~ '^[0-9]{6}$'),
+  code text primary key check (code ~ '^[0-9]{8}$'),
   state jsonb not null,
   created_at timestamptz not null default now(),
   updated_at timestamptz not null default now(),
@@ -68,7 +68,7 @@ create policy "room members can receive their room broadcasts"
 on realtime.messages for select to anon, authenticated
 using (
   extension in ('broadcast', 'presence')
-  and realtime.topic() ~ '^room:[0-9]{6}:[A-Za-z0-9_-]{20,}$'
+  and realtime.topic() ~ '^room:[0-9]{8}:[A-Za-z0-9_-]{20,}$'
   and (current_setting('request.jwt.claims', true)::jsonb ->> 'room_code') = split_part(realtime.topic(), ':', 2)
   and (current_setting('request.jwt.claims', true)::jsonb ->> 'room_token') = split_part(realtime.topic(), ':', 3)
   and exists (

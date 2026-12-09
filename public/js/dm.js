@@ -132,7 +132,7 @@
           <button class="btn ghost sm" data-a="forget" data-code="${esc(code)}">Xóa</button><button class="btn sm" data-a="resume" data-code="${esc(code)}">Vào lại</button></div>`).join("")}</div>` : ""}
       <div class="card stack">
         <h3>Vào lại phòng bằng mã PIN</h3>
-        <input id="rcode" class="field code-input" inputmode="numeric" maxlength="6" placeholder="Mã phòng" value="${esc(S.prefill || "")}">
+        <input id="rcode" class="field code-input" inputmode="numeric" maxlength="8" placeholder="Mã phòng" value="${esc(S.prefill || "")}">
         <input id="rpin" class="field" type="password" inputmode="numeric" maxlength="8" placeholder="Mã PIN DM">
         <button class="btn dark block" data-a="login">Vào phòng</button>
       </div>

@@ -82,6 +82,7 @@ async def main():
     async with ClientSession() as s:
         r = await (await s.post(base + "/api/rooms", json={"pin": "1234"})).json()
         code, dmtok = r["code"], r["dmToken"]
+        assert code.isdigit() and len(code) == 8, f"Mã phòng không có 8 chữ số: {code}"
         print("Phòng", code)
         bad = await (await s.post(f"{base}/api/rooms/{code}/dm", json={"pin": "9999"})).json()
         assert not bad["ok"]
