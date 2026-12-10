@@ -69,8 +69,13 @@ G.Conn = class {
     this.pending = new Map(); this.seq = 0; this.retry = 0; this.closed = false; this.offset = 0;
     this.open();
     document.addEventListener("visibilitychange", () => {
-      if (document.visibilityState === "visible" && (!this.ws || this.ws.readyState > 1)) this.open();
+      if (document.visibilityState !== "visible" || this.closed) return;
+      if (this.channel) this.refresh(); else this.open();
     });
+    // Nhịp tim: báo server máy này còn online và gia hạn JWT realtime (hết hạn sau 5 phút).
+    this.beat = setInterval(() => {
+      if (!this.closed && this.channel && document.visibilityState === "visible") this.refresh();
+    }, 20000);
   }
   open() {
     if (this.closed) return;
@@ -89,7 +94,7 @@ G.Conn = class {
       this.onFatal("Chưa cấu hình Supabase cho ứng dụng.");
       return;
     }
-    this.client = window.supabase.createClient(url, key);
+    this.client ||= window.supabase.createClient(url, key);
     this.refresh();
   }
   async refresh() {
@@ -112,9 +117,8 @@ G.Conn = class {
       if (!this.channel) {
         this.channel = this.client.channel(`room:${this.params.code}:${this.params.token}`, { config: { private: true } });
         this.channel.on("broadcast", { event: "state" }, () => this.refresh());
-        this.channel.on("presence", { event: "sync" }, () => this.refresh());
         this.channel.subscribe((status) => {
-          if (status === "SUBSCRIBED") { this.retry = 0; this.onStatus(true); this.channel.track({ charId: this.params.as === "player" ? this.params.charId : null, kind: this.params.as, at: Date.now() }); }
+          if (status === "SUBSCRIBED") { this.retry = 0; this.onStatus(true); }
           else if (["CHANNEL_ERROR", "TIMED_OUT", "CLOSED"].includes(status)) {
             this.onStatus(false);
             const failedChannel = this.channel;
@@ -144,7 +148,7 @@ G.Conn = class {
     if (data.view) { this.offset = data.view.serverNow - Date.now() / 1000; this.onState(data.view); }
     return data;
   }
-  close() { this.closed = true; clearTimeout(this.timer); this.channel && this.client?.removeChannel(this.channel); }
+  close() { this.closed = true; clearTimeout(this.timer); clearInterval(this.beat);this.channel && this.client?.removeChannel(this.channel); }
 };
 
 /* Gọi act và hiện lỗi bằng toast */

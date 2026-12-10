@@ -13,7 +13,7 @@ Web app dùng để chạy kịch bản 《Gánh hát ô hợp》 theo đúng DM
 
 This deployment uses Next.js Route Handlers on Vercel, Supabase Postgres for room state, and Supabase Realtime for updates. The original Python engine is retained for reference and local regression tests; Vercel does not run it.
 
-1. For a new Supabase project, run the SQL migrations in `supabase/migrations/` in filename order in the SQL Editor. For a project that already has `game_rooms`, run only `202612090001_room_codes_eight_digits.sql` to upgrade it; do not rerun the original migration.
+1. For a new Supabase project, run the SQL migrations in `supabase/migrations/` in filename order in the SQL Editor. For a project that already has `game_rooms`, run only the migrations it has not run yet (`202612090001_room_codes_eight_digits.sql`, then `202612100001_room_presence.sql`); do not rerun the original migration. Without `202612100001_room_presence.sql` the game still works, but every player shows as offline and switching phones always needs the DM to press **Giải phóng**.
 2. Enable private Realtime channels for the project.
 3. Set these Vercel environment variables for Production, Preview, and Development:
    - `NEXT_PUBLIC_SUPABASE_URL`
