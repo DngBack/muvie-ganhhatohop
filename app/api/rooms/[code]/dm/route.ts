@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
-import { createHash, randomBytes, timingSafeEqual } from "node:crypto";
-import { withLockedRoom } from "@/lib/gameStore";
+import { randomBytes, timingSafeEqual } from "node:crypto";
+import { hashPin, withLockedRoom } from "@/lib/gameStore";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -11,7 +11,7 @@ export async function POST(request: Request, { params }: { params: Promise<{ cod
   try {
     const dmToken = randomBytes(24).toString("base64url");
     const joined = await withLockedRoom(code, (room) => {
-      const supplied = createHash("sha256").update(`${room.pinSalt}:${String(pin || "").trim()}`).digest();
+      const supplied = Buffer.from(hashPin(room.pinSalt, String(pin || "").trim()), "hex");
       const expected = Buffer.from(room.pinHash, "hex");
       if (expected.length !== supplied.length || !timingSafeEqual(expected, supplied)) throw new Error("INVALID_PIN");
       room.dmTokens = [...(room.dmTokens || []), dmToken].slice(-10);

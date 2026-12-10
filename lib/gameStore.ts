@@ -15,9 +15,59 @@ export type RoomState = Record<string, any> & {
   roleOf: Record<string, string>; badges: Record<string, any[]>;
 };
 
-export async function getRoom(code: string): Promise<RoomState | null> {
+/** Lỗi luật chơi: thông báo được hiển thị nguyên văn cho người dùng. */
+export class GameError extends Error {}
+
+const NOT_CONFIGURED = "Supabase chưa được cấu hình trên server.";
+/** Lý do ghi sổ cho fan khởi điểm; lệnh hoàn tác bỏ qua các dòng này. */
+const START_FANS = "Fan ban đầu";
+const ONLINE_SECONDS = 45;
+export type Seen = Record<string, number>;
+
+function admin() {
   const supabase = getSupabaseAdmin();
-  if (!supabase) throw new Error("Supabase chưa được cấu hình trên server.");
+  if (!supabase) throw new Error(NOT_CONFIGURED);
+  return supabase;
+}
+
+/** Ghi nhận máy `who` (charId hoặc "dm") vừa hoạt động; trả về bảng thời điểm hoạt động gần nhất. */
+// Trạng thái online chỉ để hiển thị: lỗi ở đây (vd. chưa chạy migration) không được làm hỏng request.
+export async function touchPresence(code: string, who: string): Promise<Seen> {
+  try {
+    const { data, error } = await admin().rpc("touch_game_room", { room_code: code, who });
+    if (error) throw error;
+    return (data as Seen) || {};
+  } catch (e) {
+    console.warn("Presence unavailable (run migration 202612100001_room_presence.sql)", (e as Error).message);
+    return {};
+  }
+}
+
+export async function readPresence(code: string): Promise<Seen> {
+  try {
+    const { data, error } = await admin().from("game_rooms").select("seen").eq("code", code).maybeSingle();
+    if (error) throw error;
+    return ((data as { seen?: Seen } | null)?.seen) || {};
+  } catch {
+    return {};
+  }
+}
+
+export function onlineIds(seen: Seen): Set<string> {
+  const now = Date.now() / 1000;
+  return new Set(Object.entries(seen).filter(([, t]) => now - Number(t) < ONLINE_SECONDS).map(([who]) => who));
+}
+
+/** Danh sách người chơi công khai (dùng cho màn chọn vai và bảng DM). */
+export function publicPlayers(state: RoomState, online: Set<string>) {
+  return content.characters.map((c) => {
+    const p = state.players[c.id];
+    return { id: c.id, joined: !!p, claimed: !!p?.token, online: !!p?.token && online.has(c.id), fans: p?.fans ?? null, role: state.roleOf[c.id], badges: state.badges[c.id] || [] };
+  });
+}
+
+export async function getRoom(code: string): Promise<RoomState | null> {
+  const supabase = admin();
   const { data, error } = await supabase.rpc("mutate_game_room", { room_code: code, payload: { mode: "read" } });
   if (error) throw error;
   if (!data) return null;
@@ -39,20 +89,19 @@ export async function requireRoomToken(state: RoomState, token: string | null) {
 }
 
 async function broadcastRoomState(state: RoomState) {
-  const supabase = getSupabaseAdmin();
-  if (!supabase) throw new Error("Supabase chưa được cấu hình trên server.");
+  const supabase = admin();
   const updated = Number(state.updatedAt || Date.now() / 1000);
   const tokens = [...(state.dmTokens || []), ...Object.values(state.players || {}).map((p: any) => p.token).filter(Boolean)];
   const results = await Promise.all(tokens.map(async (token) => {
     const channel = supabase.channel(`room:${state.code}:${token}`, { config: { private: true } });
-    const result = await channel.httpSend("state", { updatedAt: updated });
-    return result;
+    try { return await channel.httpSend("state", { updatedAt: updated }); }
+    finally { await supabase.removeChannel(channel); }
   }));
   for (const result of results) if (!result.success) console.error("Realtime broadcast failed", result.error);
 }
 
 function id(prefix: string) { return `${prefix}${randomBytes(4).toString("hex")}`; }
-function error(message: string): never { throw new Error(message); }
+function error(message: string): never { throw new GameError(message); }
 function player(state: RoomState, cid: string) { return state.players[cid]; }
 function fans(state: RoomState, cid: string) { return Number(player(state, cid)?.fans || 0); }
 function addFans(state: RoomState, changes: Array<[string, number]>, reason: string, notify = true, batch = id("b")) {
@@ -71,6 +120,33 @@ function draft(state: RoomState, cid: string, kind: string, img: string | null, 
   state.drafts[cid] = state.drafts[cid].filter((x: any) => x.kind !== kind);
   state.drafts[cid].push({ id: id("d"), kind, img, caption, extra, t: Date.now() / 1000 });
 }
+/** Kích hoạt tài khoản đoàn phim cho người chơi (giống `_welcome` của engine Python). */
+function welcome(state: RoomState, cid: string) {
+  draft(state, cid, "fans", content.posts.fans.img, content.posts.fans.caption);
+  message(state, cid, "director", "text", "Chào mừng bạn đến với đoàn phim 《Gánh hát ô hợp》! Tài khoản của bạn sẽ cập nhật theo tiến trình bộ phim. Nhớ like cho đạo diễn nhé!");
+  message(state, cid, "fanbot", "text", `Tài khoản đã kích hoạt. Số fan hiện tại: ${fans(state, cid).toLocaleString("vi-VN")} fan.`);
+}
+
+/** Người chơi nhận vai hoặc vào lại vai. Trả về token của máy. */
+export function joinRoom(state: RoomState, charId: string, token: string | null, online: Set<string>) {
+  if (state.closed) error("Phòng này đã đóng game.");
+  const character = content.characters.find((c) => c.id === charId);
+  if (!character) error("Nhân vật không tồn tại.");
+  const own = playerByToken(state, token);
+  if (own && own !== charId) error("Máy này đang vào vai khác trong phòng. Hãy thoát vai cũ trước.");
+  const p = state.players[charId];
+  if (!p) {
+    state.players[charId] = { id: charId, token: randomBytes(24).toString("base64url"), fans: 0, joinedAt: Date.now() / 1000 };
+    addFans(state, [[charId, character.startFans]], START_FANS, false);
+    if (state.opened.fans) welcome(state, charId);
+    return state.players[charId].token as string;
+  }
+  if (p.token && p.token === token) return token;
+  if (p.token && online.has(charId)) error("Nhân vật này đang có người dùng. Nếu đó là máy cũ của bạn, hãy nhờ DM bấm “Giải phóng” trong tab Phòng.");
+  // Vào lại trên máy mới: cấp token mới, giữ nguyên dữ liệu.
+  p.token = randomBytes(24).toString("base64url");
+  return p.token as string;
+}
 function game(state: RoomState, key: string) { const g = state.games[key]; if (!g) error("Giai đoạn này chưa được mở."); return g; }
 function top(state: RoomState, gender: string) {
   const candidates = content.characters.filter((c) => c.gender === gender && state.players[c.id]);
@@ -85,11 +161,8 @@ function awardTitles(state: RoomState, cid: string) {
   return titles;
 }
 
-export function makeView(state: RoomState, role: "dm" | "player", charId: string | null) {
-  const players = content.characters.map((c) => {
-    const p = state.players[c.id];
-    return { id: c.id, joined: !!p, claimed: !!p?.token, online: false, fans: p?.fans ?? null, role: state.roleOf[c.id], badges: state.badges[c.id] || [] };
-  });
+export function makeView(state: RoomState, role: "dm" | "player", charId: string | null, online: Set<string> = new Set()) {
+  const players = publicPlayers(state, online);
   const base: any = { code: state.code, stage: state.stage, opened: Object.keys(state.opened), closed: state.closed, serverNow: Date.now() / 1000, players, role };
   if (role === "dm") return Object.assign(base, {
     notes: state.notes, ledger: state.ledger.slice(-200), feed: state.feed, games: state.games,
@@ -124,7 +197,7 @@ export function applyAction(state: RoomState, kind: "dm" | "player", charId: str
         if (state.opened[a.stage]) { state.stage = a.stage; return; }
         state.opened[a.stage] = ts; state.stage = a.stage;
         switch (a.stage) {
-          case "fans": state.feed.push({ id: id("p"), t: ts, author: "director", img: "img/poster.jpg", caption: content.posts.fans.caption, likes: [], kind: "director" }); for (const c of joined) draft(state,c,"fans",content.posts.fans.img,content.posts.fans.caption); break;
+          case "fans": state.feed.push({ id: id("p"), t: ts, author: "director", img: "img/poster.jpg", caption: content.posts.fans.caption, likes: [], kind: "director" }); for (const c of joined) welcome(state, c); break;
           case "g2": state.games.g2 = { counts: Object.fromEntries(content.characters.map(c=>[c.id,0])), settled:false }; break;
           case "rumors": { const pool=[...content.rumors]; const assign:Record<string,string[]>={}; for(const c of content.characters){ const picks=pool.filter(r=>r.about!==c.id).slice(0,2); assign[c.id]=picks.map(r=>r.id); for(const r of picks){pool.splice(pool.indexOf(r),1);message(state,c.id,`rumor:${r.id}`,"text",r.text,{},r.from);} } state.games.rumors={assign}; break; }
           case "g3": state.games.g3={ groups:Object.fromEntries(content.characters.map(c=>[c.id,null])),formed:false,counts:{"1":0,"2":0,"3":0},settled:false,clips:{} }; break;
@@ -140,7 +213,7 @@ export function applyAction(state: RoomState, kind: "dm" | "player", charId: str
       case "zombie": { const c=content.characters.find(x=>state.roleOf[x.id]==="huyenlenh")?.id||"truong";addFans(state,[[c,-content.config.zombieFans]],"Xóa fan ảo (zombie fan)");return; }
       case "best_drinker": state.notes.bestDrinker=a.charId||null;return;
       case "reward_best_drinker": action(!!state.notes.bestDrinker,"Chưa chọn người mời rượu xuất sắc.");addFans(state,[[state.notes.bestDrinker,50]],"Fan ủng hộ màn mời rượu");return;
-      case "undo": {const last=[...state.ledger].reverse().find(x=>!x.undone&&x.reason!=="Fan ban đầu"&&!x.reason.startsWith("Hoàn tác"));action(!!last,"Không còn thao tác nào để hoàn tác.");const batch=state.ledger.filter(x=>x.batch===last.batch&&!x.undone);for(const x of batch)x.undone=true;addFans(state,batch.map(x=>[x.charId,-x.delta]),`Hoàn tác: ${batch[0].reason}`);return;}
+      case "undo": {const last=[...state.ledger].reverse().find(x=>!x.undone&&x.reason!==START_FANS&&!x.reason.startsWith("Hoàn tác"));action(!!last,"Không còn thao tác nào để hoàn tác.");const batch=state.ledger.filter(x=>x.batch===last.batch&&!x.undone);for(const x of batch)x.undone=true;addFans(state,batch.map(x=>[x.charId,-x.delta]),`Hoàn tác: ${batch[0].reason}`);return;}
       case "g2_count": {const g=game(state,"g2");g.counts[a.charId]=Math.max(0,(g.counts[a.charId]||0)+Number(a.d));return;}
       case "g2_settle": {const g=game(state,"g2");action(!g.settled,"Trò chơi 2 đã phát fan rồi.");addFans(state,Object.entries(g.counts).map(([c,n])=>[c,Number(n)*content.config.g2PerCorrect]),"Trò chơi 2: Đố cảnh lộ lỗi");g.settled=true;return;}
       case "g3_group": {const g=game(state,"g3");action(!g.formed,"Đã lập nhóm rồi.");g.groups[a.charId]=a.group?String(a.group):null;return;}
@@ -184,17 +257,31 @@ export function playerByToken(state: RoomState, token: string | null) {
   return (Object.entries(state.players) as Array<[string, any]>).find(([, p]) => p.token === token)?.[0] || null;
 }
 
+/** Đọc phòng cho một máy, đồng thời ghi nhận máy đó đang online (nhịp tim). */
 export async function loadView(code: string, token: string) {
   const state = await getRoom(code);
   if (!state) return null;
   const auth = await requireRoomToken(state, token);
   if (!auth) return null;
-  return { state, auth, view: makeView(state, auth.kind, auth.charId) };
+  const online = onlineIds(await touchPresence(code, auth.charId ?? "dm"));
+  return { state, auth, view: makeView(state, auth.kind, auth.charId, online) };
+}
+
+/** Bạn bè trợ lực qua trang /h. Trả về số lượt đã nhận. */
+export function applyHelp(state: RoomState, charId: string, helperId: string) {
+  if (!state.players[charId]) error("Người chơi chưa vào phòng.");
+  if (!state.opened.fans) error("Đoàn phim chưa mở tài khoản.");
+  const list: string[] = state.share[charId] || [];
+  if (list.includes(helperId)) error("Bạn đã trợ lực cho người này rồi.");
+  if (list.length >= content.config.shareMax) error("Người này đã nhận đủ lượt trợ lực rồi.");
+  list.push(helperId);
+  state.share[charId] = list;
+  addFans(state, [[charId, content.config.shareBonus]], `Bạn bè trợ lực (lần ${list.length})`);
+  return list.length;
 }
 
 export async function withLockedRoom<T>(code: string, work: (state: RoomState) => Promise<T> | T, token = "", context: Record<string, any> = {}): Promise<T | null> {
-  const supabase = getSupabaseAdmin();
-  if (!supabase) throw new Error("Supabase ch?a ???c c?u h?nh tr?n server.");
+  const supabase = admin();
   for (let attempt = 0; attempt < 5; attempt++) {
     const state = await getRoom(code);
     if (!state) return null;
@@ -211,17 +298,20 @@ export async function withLockedRoom<T>(code: string, work: (state: RoomState) =
     await broadcastRoomState(state);
     return result;
   }
-  throw new Error("PhÃ²ng Ä‘ang cÃ³ nhiá»u thao tÃ¡c cÃ¹ng lÃºc. Vui lÃ²ng thá»­ láº¡i.");
+  throw new GameError("Phòng đang có nhiều thao tác cùng lúc. Vui lòng thử lại.");
 }
 
-export function makeRoom(code: string, pin: string, content: any): RoomState {
+export function hashPin(salt: string, pin: string) {
+  return createHash("sha256").update(`${salt}:${pin}`).digest("hex");
+}
+
+export function makeRoom(code: string, pin: string, dmToken: string): RoomState {
   const salt = randomBytes(8).toString("hex");
-  const hash = createHash("sha256").update(`${salt}:${pin}`).digest("hex");
   const now = Date.now() / 1000;
   const ids = content.characters.map((c: any) => c.id);
   const roleOf = Object.fromEntries(content.characters.map((c: any) => [c.id, c.startRole]));
   return {
-    code, createdAt: now, updatedAt: now, pinSalt: salt, pinHash: hash, dmTokens: [],
+    code, createdAt: now, updatedAt: now, pinSalt: salt, pinHash: hashPin(salt, pin), dmTokens: [dmToken],
     stage: "lobby", opened: { lobby: now }, closed: false, notes: { bestDrinker: null },
     players: {}, ledger: [], messages: Object.fromEntries(ids.map((id: string) => [id, []])),
     drafts: Object.fromEntries(ids.map((id: string) => [id, []])), feed: [],
@@ -230,10 +320,16 @@ export function makeRoom(code: string, pin: string, content: any): RoomState {
   };
 }
 
-export async function newRoomCode() {
-  for (let i = 0; i < 20; i++) {
+/** Tạo phòng mới với mã 8 chữ số ngẫu nhiên; thử lại khi trùng mã. */
+export async function createRoom(pin: string) {
+  const supabase = admin();
+  for (let attempt = 0; attempt < 20; attempt++) {
     const code = String(randomInt(10_000_000, 100_000_000));
-    if (!(await getRoom(code))) return code;
+    const dmToken = randomBytes(24).toString("base64url");
+    const { error: createError } = await supabase.rpc("mutate_game_room", { room_code: code, payload: { mode: "create", state: makeRoom(code, pin, dmToken) } });
+    if (createError?.code === "23505") continue;
+    if (createError) throw createError;
+    return { code, dmToken };
   }
-  throw new Error("Không tạo được mã phòng, thử lại.");
+  throw new Error("ROOM_CODE_EXHAUSTED");
 }
